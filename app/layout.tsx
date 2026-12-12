@@ -22,7 +22,7 @@ const SITE_TITLE = 'Shlok Tiwari | Core Systems & Applied AI Engineer';
 const SITE_DESCRIPTION =
   'Core systems developer & toolmaker Shlok Sachindra Tiwari: Rust LLM caching, CAS rollback, Mach memory daemons, Go telemetry, and WebGL2/TypeScript apps.';
 
-const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+const CLARITY_ID = 'zs1ezhdxwi';
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -189,11 +189,9 @@ export default function RootLayout({
           }}
         />
         {children}
-        {clarityId ? (
-          <Script id="microsoft-clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", ${JSON.stringify(clarityId)});`}
-          </Script>
-        ) : null}
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${CLARITY_ID}");`}
+        </Script>
       </body>
     </html>
   );
