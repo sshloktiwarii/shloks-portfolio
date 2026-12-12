@@ -1,0 +1,103 @@
+/* Hallmark · genre: editorial · macrostructure: Workbench · theme: custom (Architectural Brutalist · paper oklch(98.2% 0.004 255) · accent oklch(46% 0.195 264) ultramarine · Cabinet Grotesk + Geist + Geist Mono · axes: light / grotesk-heavy / cool-ultramarine) · enrichment: E5 interactive workbench · nav: N7-brutal · footer: Ft2 */
+
+:root {
+  /* Color Palette — Light Ink-on-Paper (Default, hue anchor 255/264) */
+  --color-paper: oklch(98.2% 0.004 255);
+  --color-paper-2: oklch(95.2% 0.006 255);
+  --color-paper-3: oklch(91.8% 0.009 255);
+  --color-ink: oklch(16% 0.012 255);
+  --color-ink-2: oklch(34% 0.012 255);
+  --color-muted: oklch(46% 0.012 255);
+  --color-neutral: oklch(54% 0.010 255);
+  --color-rule: oklch(84% 0.009 255);
+  --color-rule-2: oklch(76% 0.011 255);
+  --color-rule-strong: oklch(24% 0.012 255);
+  --color-accent: oklch(46% 0.195 264);
+  --color-accent-ink: oklch(98.2% 0.004 255);
+  --color-accent-soft: oklch(94% 0.025 264);
+  --color-focus: oklch(49% 0.215 264);
+  --color-success: oklch(44% 0.14 152);
+  --color-success-soft: oklch(94% 0.028 152);
+  --color-warning: oklch(52% 0.15 72);
+  --color-warning-soft: oklch(94% 0.032 72);
+  --color-error: oklch(48% 0.19 25);
+  --color-error-soft: oklch(94% 0.03 25);
+  --color-scrim: oklch(16% 0.012 255 / 0.56);
+
+  /* Typography — 2+1 Discipline (Display + Body + Mono Outlier) */
+  --font-display: "Cabinet Grotesk", var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Type Scale (Major Third 1.25 + clamped display) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.5rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.375rem;
+  --text-3xl: 3rem;
+  --text-display: clamp(2.55rem, 4.8vw + 0.75rem, 5rem);
+  --text-display-s: clamp(2rem, 3.6vw + 0.6rem, 3.75rem);
+
+  /* Spacing Scale (4pt base) */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8.5rem;
+
+  /* Rules & Radii (Architectural Brutalist 0px geometry) */
+  --rule-hairline: 1px;
+  --rule-heavy: 2px;
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-pill: 9999px;
+
+  /* Motion & Easings */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+html.theme-dark {
+  --color-paper: oklch(14% 0.010 255);
+  --color-paper-2: oklch(18% 0.012 255);
+  --color-paper-3: oklch(22% 0.014 255);
+  --color-ink: oklch(94% 0.006 255);
+  --color-ink-2: oklch(78% 0.008 255);
+  --color-muted: oklch(68% 0.010 255);
+  --color-neutral: oklch(58% 0.010 255);
+  --color-rule: oklch(28% 0.012 255);
+  --color-rule-2: oklch(36% 0.012 255);
+  --color-rule-strong: oklch(86% 0.008 255);
+  --color-accent: oklch(64% 0.175 264);
+  --color-accent-ink: oklch(14% 0.010 255);
+  --color-accent-soft: oklch(22% 0.04 264);
+  --color-focus: oklch(70% 0.19 264);
+  --color-success: oklch(68% 0.14 152);
+  --color-success-soft: oklch(22% 0.04 152);
+  --color-warning: oklch(74% 0.14 72);
+  --color-warning-soft: oklch(23% 0.04 72);
+  --color-error: oklch(66% 0.18 25);
+  --color-error-soft: oklch(22% 0.05 25);
+  --color-scrim: oklch(8% 0.010 255 / 0.72);
+}

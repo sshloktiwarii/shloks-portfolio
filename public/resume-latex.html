@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shlok Sachindra Tiwari - Resume</title>
+    <style>
+        @font-face {
+            font-family: 'Computer Modern Serif';
+            src: url('/fonts/cmu/cmunrm.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Computer Modern Serif';
+            src: url('/fonts/cmu/cmunbx.woff') format('woff');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Computer Modern Serif';
+            src: url('/fonts/cmu/cmunti.woff') format('woff');
+            font-weight: normal;
+            font-style: italic;
+        }
+
+        @font-face {
+            font-family: 'Computer Modern Serif';
+            src: url('/fonts/cmu/cmunbi.woff') format('woff');
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        @page {
+            size: letter;
+            margin: 0.35in 0.42in;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Computer Modern Serif', 'Latin Modern Roman', 'Times New Roman', serif;
+            font-size: 9.6pt;
+            line-height: 1.18;
+            color: #000;
+            background: #fff;
+            padding: 0.35in 0.42in;
+            max-width: 8.5in;
+            margin: 0 auto;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* HEADER (Samantha Andow & Jeffrey Wu style) */
+        .header {
+            text-align: center;
+            margin-bottom: 5pt;
+        }
+
+        .name {
+            font-size: 19pt;
+            font-weight: normal;
+            letter-spacing: 0.02em;
+            margin-bottom: 2pt;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6pt;
+            font-size: 8.8pt;
+            margin-bottom: 3pt;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 2pt;
+        }
+
+        /* LaTeX hyperref styled links (cyan boxed aesthetic from Sam Dow & Jeffrey Wu) */
+        a.tex-link {
+            color: #000;
+            text-decoration: none;
+            border: 0.65pt solid #00aaaa;
+            padding: 0.5pt 2.5pt;
+            border-radius: 1.5pt;
+            font-size: 8.2pt;
+            line-height: 1;
+            display: inline-block;
+            vertical-align: middle;
+            transition: all 0.15s ease;
+        }
+
+        a.tex-link:hover {
+            background: #e0f7f7;
+            border-color: #008888;
+        }
+
+        /* 1-Sentence Summary (Jeffrey Wu style) */
+        .summary-bar {
+            font-size: 8.8pt;
+            font-style: italic;
+            color: #222;
+            text-align: center;
+            padding: 1.5pt 0;
+            margin-bottom: 4pt;
+            border-top: 0.5pt solid #bbb;
+            border-bottom: 0.5pt solid #bbb;
+        }
+
+        /* SECTION HEADERS (LaTeX \section* + \hrulefill style) */
+        .section {
+            margin-top: 5pt;
+        }
+
+        .section-header {
+            font-size: 10.5pt;
+            font-weight: bold;
+            margin-bottom: 3pt;
+            display: flex;
+            align-items: center;
+            gap: 6pt;
+        }
+
+        .section-title {
+            white-space: nowrap;
+        }
+
+        .section-rule {
+            flex-grow: 1;
+            height: 0.6pt;
+            background-color: #000;
+        }
+
+        /* ENTRIES & ITEMS */
+        .entry {
+            margin-bottom: 4pt;
+        }
+
+        .entry-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 9.6pt;
+        }
+
+        .entry-title {
+            font-weight: bold;
+        }
+
+        .entry-date {
+            font-size: 8.8pt;
+            font-weight: normal;
+            white-space: nowrap;
+        }
+
+        .entry-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 9.1pt;
+            font-style: italic;
+            margin-bottom: 1.5pt;
+        }
+
+        .entry-location {
+            font-style: normal;
+            font-size: 8.8pt;
+        }
+
+        /* BULLETS */
+        ul {
+            list-style-type: disc;
+            margin-left: 12pt;
+        }
+
+        li {
+            font-size: 9pt;
+            line-height: 1.15;
+            margin-bottom: 1.2pt;
+            text-align: justify;
+        }
+
+        /* SKILLS TABLE / INLINE */
+        .skills-container {
+            font-size: 9.1pt;
+            line-height: 1.22;
+        }
+
+        .skill-group {
+            margin-bottom: 1.2pt;
+        }
+
+        .skill-name {
+            font-weight: bold;
+        }
+
+        .project-header-inline {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 9.4pt;
+            margin-bottom: 1pt;
+        }
+
+        .project-name {
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER (Samantha Andow / Jeffrey Wu format) -->
+    <div class="header">
+        <div class="name">Shlok Sachindra Tiwari</div>
+        <div class="contact-links">
+            <span class="contact-item">+91 9321616646</span>
+            <span>&bull;</span>
+            <span class="contact-item">shlok.tiwari.dev@gmail.com</span>
+            <span>&bull;</span>
+            <span class="contact-item"><a href="https://shloktiwari.dev" target="_blank" class="tex-link">shloktiwari.dev</a></span>
+            <span>&bull;</span>
+            <span class="contact-item"><a href="https://github.com/sshloktiwarii" target="_blank" class="tex-link">github.com/sshloktiwarii</a></span>
+            <span>&bull;</span>
+            <span class="contact-item"><a href="https://linkedin.com/in/shlok-tiwari-36368a3a1" target="_blank" class="tex-link">linkedin.com/in/shlok-tiwari</a></span>
+        </div>
+        <div class="summary-bar">
+            Core systems developer and toolmaker focused on low-level performance, asynchronous runtime internals, and sovereign developer tooling across Rust, Go, and Darwin/POSIX kernels
+        </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Education</span>
+            <span class="section-rule"></span>
+        </div>
+        <div class="entry">
+            <div class="entry-top">
+                <span class="entry-title">SVKM's NMIMS Mukesh Patel School of Technology Management &amp; Engineering</span>
+                <span class="entry-date">2026 &ndash; 2030 (Expected)</span>
+            </div>
+            <div class="entry-sub">
+                <span>Bachelor of Technology (B.Tech) in Computer Engineering</span>
+                <span class="entry-location">Mumbai, India</span>
+            </div>
+            <ul>
+                <li>Coursework &amp; Research: Computer systems architecture, operating systems kernels, memory hierarchy, asynchronous runtimes, and low-level algorithms</li>
+                <li>Knowledge Infrastructure: Maintained an interconnected Obsidian knowledge vault documenting OS internals, AST parsers, and distributed consensus models</li>
+                <li>Campus Involvement: Active technical contributor focusing on local-first compute, sovereign developer tools, and competitive engineering hackathons</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Skills</span>
+            <span class="section-rule"></span>
+        </div>
+        <div class="skills-container">
+            <div class="skill-group">
+                <span class="skill-name">Languages:</span> Rust | Go | Python | C | C++ | TypeScript | JavaScript | SQL | HTML5 / CSS3
+            </div>
+            <div class="skill-group">
+                <span class="skill-name">Systems &amp; Runtimes:</span> Tokio (Async Rust) | Darwin Mach Microkernel C-Bindings | POSIX PTY | SQLite (WAL) | TimescaleDB | WebGL2 / GLSL
+            </div>
+            <div class="skill-group">
+                <span class="skill-name">Infrastructure &amp; Tooling:</span> Homebrew Tap | Git | GitHub Actions (CI/CD) | Content-Addressed Storage (CAS) | SIMD BLAKE3 | Docker | Ollama
+            </div>
+        </div>
+    </div>
+
+    <!-- WORK & SYSTEMS ENGINEERING EXPERIENCE -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Systems Engineering &amp; Open-Source Experience</span>
+            <span class="section-rule"></span>
+        </div>
+        <div class="entry">
+            <div class="entry-top">
+                <span class="entry-title">Independent Open-Source Systems Research &amp; Tooling</span>
+                <span class="entry-date">2024 &ndash; Present</span>
+            </div>
+            <div class="entry-sub">
+                <span>Core Systems Developer &amp; Toolmaker</span>
+                <span class="entry-location">Remote / Local Infrastructure</span>
+            </div>
+            <ul>
+                <li>
+                    <strong>SemCache</strong> &ndash; <em>High-Throughput Local Caching Reverse Proxy for LLMs:</em> 
+                    Engineered in-process HTTP reverse proxy gateway in Rust (Tokio) with SIMD BLAKE3 prompt hashing and sharded DashMap request coalescing, achieving &lt; 1.5ms L1 cache lookups and eliminating upstream thundering herds
+                </li>
+                <li>
+                    <strong>AgentVault V4</strong> &ndash; <em>Autonomous Agent Filesystem Flight Recorder &amp; CAS Engine:</em> 
+                    Architected uncrashable filesystem flight recorder in pure Rust providing content-addressed storage (CAS) rollback with sub-millisecond atomic snapshot capture for autonomous coding agents, eliminating filesystem corruption during unexpected exits
+                </li>
+                <li>
+                    <strong>Sentinel-AI v1.0.1</strong> &ndash; <em>Microkernel Telemetry &amp; Memory Daemon for Local LLMs:</em> 
+                    Built and packaged Homebrew CLI daemon binding directly to Darwin Mach microkernel C-APIs (<code>host_statistics64</code>), polling wired memory and swap pressure in ~10 &mu;s at &lt; 0.02% idle CPU utilization to prevent kernel OOM panics
+                </li>
+                <li>
+                    <strong>LLM-Observer</strong> &ndash; <em>Distributed Agent Telemetry &amp; Event Ingestion Gateway:</em> 
+                    Implemented high-concurrency TCP/HTTP event ingestion gateway in Go backed by TimescaleDB hypertables, processing real-time execution waterfall profiles for multi-agent chains with &lt; 1.0ms ingestion latency
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- KEY SYSTEMS PROJECTS -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Key Projects &amp; Graphics Systems</span>
+            <span class="section-rule"></span>
+        </div>
+        <div class="entry">
+            <div class="project-header-inline">
+                <div>
+                    <span class="project-name">Deterministic 3D Physics &amp; Numerical Integrator Engine</span>
+                </div>
+                <span class="entry-date">2025</span>
+            </div>
+            <ul>
+                <li>Constructed interactive 3D simulation engine implementing symplectic Verlet and 4th-order Runge-Kutta (RK4) numerical integrators, eliminating long-term energy drift across non-linear harmonic oscillators and magnetic levitation</li>
+                <li>Engineered custom GLSL vertex and fragment shaders calculating real-time perturbation vectors while sustaining locked 120 FPS frame rate on high-refresh displays with zero garbage-collection pauses</li>
+            </ul>
+        </div>
+        <div class="entry">
+            <div class="project-header-inline">
+                <div>
+                    <span class="project-name">Cognitive Gaming Platform (Smart India Hackathon 2026)</span>
+                </div>
+                <span class="entry-date">2026</span>
+            </div>
+            <ul>
+                <li>Architected offline-first Progressive Web App infrastructure with client-side IndexedDB caching and service worker lifecycle management, enabling full game evaluation and regional localization with zero network dependency</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- HONORS & COMPETITIVE ENGINEERING -->
+    <div class="section">
+        <div class="section-header">
+            <span class="section-title">Honors &amp; Competitive Engineering</span>
+            <span class="section-rule"></span>
+        </div>
+        <ul>
+            <li><strong>Cathcon Technical Hackathon:</strong> Secured 1st Place Overall in 48-hour competitive technical sprint, architecting low-latency full-stack system under strict evaluation (2025)</li>
+            <li><strong>Smart India Hackathon (SIH 2026):</strong> National Finalist Competitor, designing low-latency offline PWA architecture for Problem 26003 (2026)</li>
+            <li><strong>GDG KalaKriti (The Designathon):</strong> Competed focusing on human-computer interface ergonomics, responsive fluid typography, and design systems (2026)</li>
+            <li><strong>Model United Nations (MUN):</strong> Head of Media Operations &amp; Logistics (2-Year Tenure), directed digital streaming workflows and conference technical infrastructure (2024 &ndash; 2026)</li>
+        </ul>
+    </div>
+
+</body>
+</html>
