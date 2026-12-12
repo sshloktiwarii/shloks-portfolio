@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
 
 const geistSans = Geist({
@@ -16,39 +17,120 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Shlok Tiwari | Applied AI & Full-Stack Engineer',
+const SITE_URL = 'https://shloktiwari.dev';
+const SITE_TITLE = 'Shlok Tiwari | Core Systems & Applied AI Engineer';
+const SITE_DESCRIPTION =
+  'Core systems developer & toolmaker Shlok Sachindra Tiwari: Rust LLM caching, CAS rollback, Mach memory daemons, Go telemetry, and WebGL2/TypeScript apps.';
+
+const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Shlok Tiwari',
+  alternateName: 'Shlok Sachindra Tiwari',
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
+  jobTitle: 'Core Systems Developer & Applied AI Engineer',
   description:
-    'Interactive portfolio of Shlok Sachindra Tiwari: tools that cut duplicate AI API calls, back up coding-agent edits, track local agent latency, and power fast web interfaces.',
+    'Core systems developer and toolmaker focused on low-level performance, asynchronous runtime internals, and sovereign developer tooling across Rust, Go, and Darwin/POSIX kernels.',
+  email: 'mailto:shlok.tiwari.dev@gmail.com',
+  sameAs: [
+    'https://github.com/sshloktiwarii',
+    'https://www.linkedin.com/in/shlok-tiwari-36368a3a1/',
+  ],
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: "SVKM's NMIMS MPSTME",
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mumbai',
+    addressCountry: 'IN',
+  },
+  knowsAbout: [
+    'Rust',
+    'Go',
+    'Python',
+    'C',
+    'C++',
+    'TypeScript',
+    'JavaScript',
+    'SQL',
+    'HTML5',
+    'CSS3',
+    'Tokio',
+    'Darwin Mach Microkernel',
+    'POSIX PTY',
+    'SQLite (WAL)',
+    'TimescaleDB',
+    'WebGL2',
+    'GLSL',
+    'Homebrew',
+    'Git',
+    'GitHub Actions',
+    'Content-Addressed Storage',
+    'SIMD BLAKE3',
+    'Docker',
+    'Ollama',
+    'Systems Architecture',
+    'Operating Systems',
+    'Asynchronous Runtimes',
+    'Progressive Web Apps',
+  ],
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+  },
   keywords: [
     'Shlok Sachindra Tiwari',
     'Shlok Tiwari',
+    'Core Systems Developer',
     'Applied AI Engineer',
-    'AI Product Engineering',
-    'Full-Stack AI',
+    'Rust',
+    'Go',
+    'Python',
+    'TypeScript',
+    'Tokio',
+    'Darwin Mach',
+    'SQLite WAL',
+    'TimescaleDB',
+    'WebGL2',
     'SemCache',
     'AgentVault',
     'Sentinel-AI',
     'LLM-Observer',
-    'Next.js',
-    'Rust',
-    'Go',
-    'Three.js',
+    "SVKM's NMIMS MPSTME",
   ],
-  authors: [{ name: 'Shlok Sachindra Tiwari' }],
-  metadataBase: new URL('https://shloktiwari.dev'),
+  authors: [{ name: 'Shlok Sachindra Tiwari', url: SITE_URL }],
+  creator: 'Shlok Sachindra Tiwari',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
-    title: 'Shlok Tiwari | Applied AI & Full-Stack Engineer',
-    description:
-      'Interactive portfolio and live tool demos from Shlok Sachindra Tiwari: LLM request caching, AI agent file rollback, local debugging, and web apps.',
-    url: 'https://shloktiwari.dev',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
     siteName: 'Shlok Tiwari',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Shlok Tiwari | Applied AI & Full-Stack Engineer',
+        alt: SITE_TITLE,
       },
     ],
     locale: 'en_US',
@@ -56,10 +138,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shlok Tiwari — Applied AI & Full-Stack Systems Engineer',
-    description:
-      'Interactive Engineering Workbench and shipped Applied AI tooling across TypeScript, Python, Rust, Go, and WebGL2.',
-    images: ['/og-image.png'],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: SITE_TITLE,
+      },
+    ],
     creator: '@sshloktiwarii',
   },
   icons: {
@@ -93,7 +181,20 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+        {children}
+        {clarityId ? (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", ${JSON.stringify(clarityId)});`}
+          </Script>
+        ) : null}
+      </body>
     </html>
   );
 }
