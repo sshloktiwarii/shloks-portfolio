@@ -540,7 +540,7 @@ def read_health():
     summary:
       'Built for Smart India Hackathon 2026 (Problem 26003) using local browser storage, offline asset caching, and regional language screens so users finish evaluations without an internet connection and sync later.',
     outcome:
-      'Smart India Hackathon National Finalist (2026, Problem 26003) and Cathcon Technical Hackathon 1st Place Overall (2025, 48-hour sprint).',
+      'Smart India Hackathon 2026 (Problem 26003): Participated and Cathcon Technical Hackathon 1st Place Overall (2025, 48-hour sprint).',
     architectureDetails: [
       'Service Worker lifecycle precaches localized UI shells and interactive bundles.',
       'IndexedDB mutation queue persists user evaluations offline and reconciles when back online.',
@@ -573,7 +573,7 @@ def read_health():
       },
     ],
     metrics: [
-      { label: 'SIH 2026', value: 'Finalist', qualifier: 'Problem 26003' },
+      { label: 'SIH 2026', value: 'Participated', qualifier: 'Problem 26003' },
       { label: "Cathcon '25", value: '1st Place', qualifier: '48-hr sprint' },
       { label: 'Sync Mode', value: 'Local PWA', qualifier: 'IndexedDB + SW' },
     ],
@@ -623,7 +623,7 @@ export const EXPERIENCE_DATA: ExperienceEntry[] = [
       'Shipped offline-first web applications and clean user interfaces under tight hackathon clocks alongside running event media operations.',
     highlights: [
       'Cathcon Technical Hackathon (2025): Won 1st Place Overall in a 48-hour software sprint.',
-      'Smart India Hackathon 2026 (Problem 26003): National Finalist building an offline assessment web app using IndexedDB and Service Workers.',
+      'Smart India Hackathon 2026 (Problem 26003): Participated by building an offline assessment web app using IndexedDB and Service Workers.',
       'GDG KalaKriti Designathon (2026): Designed readable, accessible typography-led web interfaces under timed review.',
       'Model United Nations (2024 – 2026): Head of Media Operations & Logistics for live event production workflows.',
     ],
