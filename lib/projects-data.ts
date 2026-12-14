@@ -614,7 +614,7 @@ export const EXPERIENCE_DATA: ExperienceEntry[] = [
     techTags: ['Rust', 'Go', 'Python', 'TypeScript', 'SQLite', 'TimescaleDB', 'Homebrew'],
   },
   {
-    period: '2024 – 2026',
+    period: '2022 – 2024',
     role: 'Hackathon Competitor & Media Operations Lead',
     organization: 'Technical Competitions & Live Events',
     location: 'India',
