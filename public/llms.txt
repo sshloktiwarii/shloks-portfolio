@@ -1,0 +1,21 @@
+# Shlok Tiwari (shloktiwari.dev)
+
+> 1st-year B.Tech Computer Engineering student at SVKM's NMIMS MPSTME (Mumbai, India) building local AI infrastructure, proxies, and systems tooling in Go, Rust, Python, Swift, and TypeScript.
+
+## Links
+- Resume (plain text): https://shloktiwari.dev/resume.txt
+- Resume (PDF): https://shloktiwari.dev/resume.pdf
+- Resume (LaTeX): https://shloktiwari.dev/resume.tex
+- GitHub: https://github.com/sshloktiwarii
+- LinkedIn: https://www.linkedin.com/in/shlok-tiwari-36368a3a1/
+- Email: mailto:shlok.tiwari.dev@gmail.com
+
+## Shipped Systems
+- VouchProxy (v1.1.0, Go): Zero-exposure API key proxy, 0.039 ms overhead (<15 ms startup), 500+ race-tested parallel requests, ~8.6 MB GoReleaser binaries.
+- SemCache (Rust): Local OpenAI-compatible LLM caching proxy, BLAKE3 key-order canonicalization, <1.5 ms SQLite WAL hits (vs. 1-5 ms Redis), 39 Cargo tests.
+- AgentVault V4 (Rust): Sub-millisecond (<1.0 ms) CAS + Zstandard workspace undo checkpoints for coding agents.
+- Sentinel-AI (v1.0.1, Python/Homebrew): Darwin host_statistics64 memory watchdog (~10 us vs. 9.8-14.5 ms shell), <0.02% idle CPU, SIGSTOP/SIGCONT pause, 190 pytest tests (5.62 s).
+- VerciLumn (Swift 5.10/Metal): macOS audio-reactive desktop & lock-screen overlay with ScreenCaptureKit & LRCLIB seek, 23 XCTest tests (0.95 s).
+- 3D Optical Waveguide Simulator (TS/Three.js/Python): Snell's law (n1=1.48, n2=1.45, critical angle 78.4 deg), TIR, 120 FPS, 1,000-ray physics suite.
+- Horizon (Python/Node.js/React): Local-first goal-tracking daemon with two-way Obsidian Markdown vault mirror, Ollama & NVIDIA NIM summaries.
+- Offline-First Assessment PWA (SIH 2026 Problem 26003): IndexedDB + Service Worker offline app.

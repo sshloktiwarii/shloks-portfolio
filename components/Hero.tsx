@@ -1,177 +1,115 @@
 'use client';
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ArrowRight, FileText, TerminalWindow } from '@phosphor-icons/react';
+import React from 'react';
+import { ArrowDown, ArrowUpRight, FileText } from '@phosphor-icons/react';
 import { ProjectItem } from '@/lib/types';
 import { soundEngine } from '@/lib/audio';
 
 interface HeroProps {
   projects: ProjectItem[];
-  onSelectWorkbenchProject: (projectId: string) => void;
+  onJumpToProject: (idx: number) => void;
   onOpenResume: () => void;
-  onOpenContact: () => void;
 }
+
+const INDEX_ROWS: readonly {
+  projectIdx: number;
+  name: string;
+  stack: string;
+  figure: string;
+  note: string;
+}[] = [
+  { projectIdx: 3, name: 'Sentinel-AI', stack: 'Python', figure: '~10 us', note: '190 pytest tests' },
+  { projectIdx: 0, name: 'VouchProxy', stack: 'Go', figure: '0.039 ms', note: '500+ race-tested reqs' },
+  { projectIdx: 2, name: 'AgentVault', stack: 'Rust', figure: '< 1.0 ms', note: 'CAS + Zstd snapshot' },
+  { projectIdx: 1, name: 'SemCache', stack: 'Rust', figure: '< 1.5 ms', note: '39 Cargo tests' },
+  { projectIdx: 4, name: 'VerciLumn', stack: 'Swift', figure: '0.95 s', note: '23 XCTests' },
+  { projectIdx: 7, name: 'SIH 2026 PWA', stack: 'TypeScript', figure: 'Offline', note: 'Cathcon 1st Place' },
+];
 
 export default function Hero({
   projects,
-  onSelectWorkbenchProject,
+  onJumpToProject,
   onOpenResume,
-  onOpenContact,
 }: HeroProps) {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const prefersReduced =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
-
-      gsap.from('[data-hero-enter]', {
-        y: 18,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-    },
-    { scope: rootRef }
-  );
-
-  const handleScrollToWorkbench = (projectId?: string) => {
-    soundEngine.playDockSwoosh();
-    if (projectId) {
-      onSelectWorkbenchProject(projectId);
-    }
-    const target = document.getElementById('workbench');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   return (
     <section
       id="top"
-      ref={rootRef}
-      className="border-b border-rule-strong bg-paper"
-      aria-label="Introduction and system index"
+      className="border-b border-rule bg-paper pt-10 sm:pt-14 pb-12 sm:pb-16"
+      aria-label="Introduction and measured project index"
     >
-      <div className="arch-shell">
-        <div className="grid grid-cols-1 lg:grid-cols-12 border-x border-rule">
-          {/* Left Editorial Split Pane: 2-Line Iron Rule H1 + Actions */}
-          <div className="lg:col-span-8 p-5 sm:p-10 lg:p-14 flex flex-col justify-between gap-6 sm:gap-10">
-            <div className="max-w-4xl">
-              <h1
-                data-hero-enter
-                className="font-display font-extrabold text-[clamp(2.1rem,4.9vw,5rem)] leading-[1.03] tracking-[-0.035em] text-ink"
-              >
-                Practical AI tools,{' '}
-                <br className="hidden sm:inline" />
-                built to inspect and ship.
-              </h1>
+      <div className="arch-shell grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="lg:col-span-7 space-y-5 min-w-0">
+          <p className="text-xs font-medium text-accent">
+            Mumbai · B.Tech Computer Engineering, 1st year (SVKM&apos;s NMIMS)
+          </p>
 
-              <p
-                data-hero-enter
-                className="mt-4 sm:mt-6 text-sm sm:text-lg text-ink-2 max-w-[60ch] leading-relaxed"
-              >
-                I build software that cuts duplicate AI API calls, backs up coding-agent edits, monitors local model memory, and runs fast web interfaces in TypeScript, Python, Rust, and Go.
-              </p>
-            </div>
+          <h1 className="font-display font-bold text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[1.04] tracking-[-0.035em] text-ink">
+            Shlok Tiwari builds local AI tools in Go, Rust, Python, and Swift.
+          </h1>
 
-            <div
-              data-hero-enter
-              className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-4 border-t border-rule"
+          <p className="text-base text-ink-2 max-w-[50ch] leading-relaxed">
+            Proxies that keep API keys out of agent logs, cache repeated prompts, undo bad edits, and pause runaway Mac processes.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playMechanicalClick();
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="arch-btn"
             >
-              <button
-                type="button"
-                onClick={() => handleScrollToWorkbench(projects[0]?.id)}
-                className="arch-btn"
-              >
-                <TerminalWindow size={16} weight="bold" aria-hidden="true" />
-                <span>Inspect Workbench</span>
-                <ArrowRight size={15} weight="bold" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playDockSwoosh();
-                  onOpenResume();
-                }}
-                className="arch-btn arch-btn-secondary"
-              >
-                <FileText size={16} weight="regular" aria-hidden="true" />
-                <span>View Resume</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  soundEngine.playModalChord();
-                  onOpenContact();
-                }}
-                className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-ink hover:text-accent underline underline-offset-4 min-h-[44px] px-2 transition-colors"
-              >
-                <span>Start a Conversation</span>
-                <ArrowRight size={14} weight="bold" aria-hidden="true" />
-              </button>
-            </div>
+              <ArrowDown size={15} weight="bold" aria-hidden="true" />
+              <span>See 8 projects</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playDockSwoosh();
+                onOpenResume();
+              }}
+              className="arch-btn arch-btn-secondary"
+            >
+              <FileText size={15} aria-hidden="true" />
+              <span>Resume</span>
+            </button>
           </div>
-
-          {/* Right Pane: Interactive System Directory */}
-          <aside
-            data-hero-enter
-            className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-rule bg-paper-2 flex flex-col justify-between"
-            aria-label="Interactive system jump index"
-          >
-            <div className="px-6 py-4 border-b border-rule flex items-center justify-between gap-2">
-              <span className="font-sans text-xs font-semibold uppercase tracking-wider text-ink">
-                Selected Projects
-              </span>
-              <span className="font-mono text-xs text-muted tabular">
-                {projects.length} Modules
-              </span>
-            </div>
-
-            <div className="divide-y divide-rule flex-1">
-              {projects.map((proj) => (
-                <button
-                  key={proj.id}
-                  type="button"
-                  onClick={() => handleScrollToWorkbench(proj.id)}
-                  className="w-full text-left px-6 py-4 flex items-center justify-between gap-3 hover:bg-paper transition-colors duration-150 group min-h-[54px]"
-                >
-                  <div className="min-w-0">
-                    <div className="font-display font-bold text-sm text-ink group-hover:text-accent transition-colors">
-                      {proj.shortName}
-                    </div>
-                    <div className="font-sans text-xs text-muted">
-                      {proj.techStack.slice(0, 2).join(' · ')}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono text-xs text-accent font-semibold tabular whitespace-nowrap">
-                      {proj.metrics[0]?.value}
-                    </span>
-                    <ArrowRight
-                      size={14}
-                      className="text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-transform"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <div className="px-6 py-4 border-t border-rule bg-paper flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-sans text-xs text-muted">
-              <span>SVKM NMIMS · B.Tech CS</span>
-              <span className="text-ink font-semibold">Open for AI &amp; Full-Stack roles</span>
-            </div>
-          </aside>
         </div>
+
+        <aside className="lg:col-span-5 min-w-0 bg-paper-2 border border-rule" aria-label="Verified builds quick jump">
+          <div className="px-4 py-3 border-b border-rule flex items-baseline justify-between gap-2">
+            <span className="text-xs font-semibold text-ink">Measured figures (resume.tex)</span>
+            <span className="font-mono text-xs text-muted">6 of {projects.length}</span>
+          </div>
+          <ul className="divide-y divide-rule">
+            {INDEX_ROWS.map((row) => (
+              <li key={row.name}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playMechanicalClick();
+                    onJumpToProject(row.projectIdx);
+                  }}
+                  aria-label={`Jump to ${row.name}: ${row.figure}, ${row.note}`}
+                  className="w-full min-h-[44px] px-4 py-2.5 text-left grid grid-cols-12 items-center gap-2 hover:bg-paper-3 transition-colors"
+                >
+                  <span className="col-span-5 text-sm font-medium text-ink truncate">
+                    {row.name}
+                    <span className="block text-xs font-normal text-muted">{row.stack}</span>
+                  </span>
+                  <span className="col-span-5 text-right min-w-0">
+                    <span className="block font-mono text-xs font-bold text-ink tabular">{row.figure}</span>
+                    <span className="block text-xs text-muted truncate">{row.note}</span>
+                  </span>
+                  <span className="col-span-2 flex justify-end text-muted" aria-hidden="true">
+                    <ArrowUpRight size={14} />
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );

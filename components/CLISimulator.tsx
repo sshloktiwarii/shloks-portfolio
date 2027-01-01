@@ -1,28 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Terminal, ArrowElbowDownLeft } from '@phosphor-icons/react';
 import { WORKBENCH_CLI_COMMANDS } from '@/lib/projects-data';
 import { soundEngine } from '@/lib/audio';
 
+interface HistoryEntry {
+  id: number;
+  command: string;
+  lines: string[];
+  status: 'ok' | 'unknown';
+}
+
 export default function CLISimulator() {
-  const [inputCmd, setInputCmd] = useState<string>(WORKBENCH_CLI_COMMANDS[0].command);
-  const [history, setHistory] = useState<
-    { id: number; command: string; lines: string[]; status: 'ok' | 'unknown' }[]
-  >([
-    {
-      id: 1,
-      command: WORKBENCH_CLI_COMMANDS[0].command,
-      lines: WORKBENCH_CLI_COMMANDS[0].outputLines,
-      status: 'ok',
-    },
-  ]);
+  const nextIdRef = useRef<number>(2);
+  const [inputCmd, setInputCmd] = useState<string>(WORKBENCH_CLI_COMMANDS[0]?.command ?? '');
+  const [history, setHistory] = useState<HistoryEntry[]>(() => {
+    const first = WORKBENCH_CLI_COMMANDS[0];
+    return first ? [{ id: 1, command: first.command, lines: first.outputLines, status: 'ok' }] : [];
+  });
 
   const executeCommand = (raw: string) => {
     const trimmed = raw.trim();
     if (!trimmed) return;
 
     soundEngine.playMechanicalClick();
+    const id = nextIdRef.current;
+    nextIdRef.current += 1;
 
     if (trimmed === 'clear') {
       setHistory([]);
@@ -34,11 +38,11 @@ export default function CLISimulator() {
       setHistory((prev) => [
         ...prev,
         {
-          id: Date.now(),
+          id,
           command: trimmed,
           status: 'ok',
           lines: [
-            'Available client-simulated commands:',
+            'Client-simulated commands (illustrative static data):',
             ...WORKBENCH_CLI_COMMANDS.map((c) => `  ${c.command}  (${c.project})`),
             '  clear',
           ],
@@ -51,34 +55,22 @@ export default function CLISimulator() {
     const match = WORKBENCH_CLI_COMMANDS.find(
       (c) =>
         c.command.toLowerCase() === trimmed.toLowerCase() ||
-        c.command.split(' ')[0].toLowerCase() === trimmed.toLowerCase()
+        (c.command.split(' ')[0] ?? '').toLowerCase() === trimmed.toLowerCase()
     );
 
     if (match) {
-      setHistory((prev) => [
-        ...prev,
-        {
-          id: Date.now(),
-          command: trimmed,
-          status: 'ok',
-          lines: match.outputLines,
-        },
-      ]);
+      setHistory((prev) => [...prev, { id, command: trimmed, status: 'ok', lines: match.outputLines }]);
     } else {
       setHistory((prev) => [
         ...prev,
         {
-          id: Date.now(),
+          id,
           command: trimmed,
           status: 'unknown',
-          lines: [
-            `Command not found in workbench sandbox: "${trimmed}".`,
-            'Select one of the command chips above or enter "help".',
-          ],
+          lines: [`Command not found in sandbox: "${trimmed}".`, 'Use a preset chip above or enter "help".'],
         },
       ]);
     }
-
     setInputCmd('');
   };
 
@@ -90,15 +82,14 @@ export default function CLISimulator() {
             Sample CLI Output Sandbox
           </h3>
           <p className="text-sm text-ink-2 mt-1">
-            Run sample commands from SemCache, AgentVault, Sentinel-AI, and LLM-Observer right in your browser.
+            Run illustrative commands for VouchProxy, SemCache, Sentinel-AI, and AgentVault.
           </p>
         </div>
         <span className="font-sans font-medium text-xs border border-rule-2 px-2.5 py-1 bg-paper-2 text-muted whitespace-nowrap">
-          Client simulation · static data
+          Static client simulation
         </span>
       </div>
 
-      {/* Preset Command Chips */}
       <div className="flex flex-wrap gap-2">
         {WORKBENCH_CLI_COMMANDS.map((spec) => (
           <button
@@ -113,25 +104,24 @@ export default function CLISimulator() {
         ))}
       </div>
 
-      {/* Terminal Output Box (typographic rule frame, zero fake OS dots) */}
       <div className="border border-rule-strong bg-paper-3">
         <div className="px-4 py-2.5 border-b border-rule flex items-center justify-between font-sans font-semibold text-xs text-muted">
-          <span>WORKBENCH SHELL</span>
-          <span className="font-mono font-normal">TYPE HELP OR CLEAR</span>
+          <span>SANDBOX OUTPUT</span>
+          <span className="font-mono font-normal">help · clear</span>
         </div>
 
         <div
-          className="p-4 sm:p-5 font-mono text-xs leading-relaxed min-h-[220px] max-h-[320px] overflow-y-auto space-y-4"
+          className="p-4 sm:p-5 font-mono text-xs leading-relaxed min-h-[200px] max-h-[300px] overflow-y-auto space-y-4"
           aria-live="polite"
         >
           {history.length === 0 ? (
-            <p className="text-muted">Console cleared. Run a command chip or type help below.</p>
+            <p className="text-muted">Output cleared. Select a preset command or type help.</p>
           ) : (
             history.map((entry) => (
               <div key={entry.id} className="space-y-1">
                 {entry.lines.map((line, i) => (
                   <div
-                    key={i}
+                    key={`${entry.id}-${i}`}
                     className={
                       i === 0 && line.startsWith('$')
                         ? 'text-accent font-semibold'
@@ -148,7 +138,6 @@ export default function CLISimulator() {
           )}
         </div>
 
-        {/* Input Row */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -157,7 +146,7 @@ export default function CLISimulator() {
           className="border-t border-rule flex items-stretch bg-paper"
         >
           <label htmlFor="workbench-cli-input" className="sr-only">
-            Enter workbench CLI command
+            Enter sandbox CLI command
           </label>
           <span
             className="px-4 inline-flex items-center font-mono text-xs text-accent font-bold border-r border-rule select-none"
@@ -173,10 +162,7 @@ export default function CLISimulator() {
             placeholder="semcache inspect --ast"
             className="flex-1 min-h-[44px] px-3 bg-transparent font-mono text-xs text-ink placeholder:text-muted focus-visible:outline-2"
           />
-          <button
-            type="submit"
-            className="arch-btn arch-btn-compact border-y-0 border-r-0"
-          >
+          <button type="submit" className="arch-btn arch-btn-compact border-y-0 border-r-0">
             <span>Run</span>
             <ArrowElbowDownLeft size={14} aria-hidden="true" />
           </button>

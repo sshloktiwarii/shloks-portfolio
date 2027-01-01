@@ -1,7 +1,8 @@
 'use client';
 
+import React from 'react';
+
 export default function GlobalError({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -9,20 +10,68 @@ export default function GlobalError({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-dvh flex items-center justify-center bg-paper text-ink p-6">
-        <div className="max-w-lg w-full border border-rule-strong p-8 bg-paper-2">
-          <p className="font-mono text-xs uppercase tracking-widest text-error mb-3">
-            Runtime error
+      <body
+        style={{
+          margin: 0,
+          minHeight: '100dvh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px',
+          background: '#16181d',
+          color: '#f2f3f5',
+          fontFamily: 'ui-sans-serif, system-ui, -apple-system, sans-serif',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '480px',
+            width: '100%',
+            border: '1px solid #3c424d',
+            padding: '28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+          }}
+        >
+          <h1 style={{ margin: 0, fontSize: '24px', lineHeight: 1.15 }}>
+            Something went wrong
+          </h1>
+          <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.6, color: '#c7ccd4' }}>
+            The page encountered an unexpected client error. Reload to reset state, or open the resume PDF directly.
           </p>
-          <h2 className="font-display text-2xl font-bold mb-3">
-            Something failed to render.
-          </h2>
-          <p className="text-sm text-ink-2 mb-6">
-            {error?.message || 'An unexpected rendering failure occurred.'}
-          </p>
-          <button type="button" onClick={() => reset()} className="arch-btn">
-            Retry view
-          </button>
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={reset}
+              style={{
+                minHeight: '44px',
+                padding: '0 20px',
+                border: '1px solid #f2f3f5',
+                background: '#f2f3f5',
+                color: '#16181d',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Try again
+            </button>
+            <a
+              href="/resume.pdf"
+              style={{
+                minHeight: '44px',
+                padding: '0 20px',
+                border: '1px solid #596170',
+                color: '#f2f3f5',
+                display: 'inline-flex',
+                alignItems: 'center',
+                textDecoration: 'none',
+                fontWeight: 600,
+              }}
+            >
+              Open Resume PDF
+            </a>
+          </div>
         </div>
       </body>
     </html>

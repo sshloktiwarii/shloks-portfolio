@@ -1,112 +1,88 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  Sun,
-  Moon,
-  SpeakerHigh,
-  SpeakerSlash,
-  List,
-  X,
-  FileText,
-  ArrowUpRight,
-} from '@phosphor-icons/react';
+import { List, X, Command, FileText, ArrowUpRight } from '@phosphor-icons/react';
 import { soundEngine } from '@/lib/audio';
 
 interface SiteHeaderProps {
-  isDarkTheme: boolean;
-  onToggleTheme: () => void;
   onOpenResume: () => void;
   onOpenContact: () => void;
+  onOpenPalette: () => void;
 }
 
 const NAV_ITEMS = [
-  { label: 'Workbench', href: '#workbench' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Philosophy', href: '#philosophy' },
+  { label: 'Lab', href: '#workbench' },
   { label: 'Experience', href: '#experience' },
 ];
 
 export default function SiteHeader({
-  isDarkTheme,
-  onToggleTheme,
   onOpenResume,
   onOpenContact,
+  onOpenPalette,
 }: SiteHeaderProps) {
-  const [soundMuted, setSoundMuted] = useState<boolean>(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  React.useEffect(() => {
-    setSoundMuted(soundEngine.getMutedState());
-  }, []);
-
-  const handleToggleSound = () => {
-    const nextMuted = soundEngine.toggleMute();
-    setSoundMuted(nextMuted);
-  };
-
-  const handleAnchorJump = (href: string) => {
+  const jump = (href: string) => {
     soundEngine.playMechanicalClick();
-    setMobileMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    setMobileOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <header
-      className="sticky top-0 z-[200] w-full bg-paper/95 backdrop-blur-sm border-b border-rule-strong"
+      className="sticky top-0 z-[300] w-full bg-paper border-b border-rule"
       role="banner"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && mobileOpen) setMobileOpen(false);
+      }}
     >
-      <div className="arch-shell flex items-center justify-between gap-4 min-h-[64px]">
-        {/* Wordmark */}
+      <div className="arch-shell flex items-center justify-between gap-3 min-h-[64px] [@media(max-height:460px)]:min-h-[48px]">
         <div className="flex items-center gap-4 min-w-0">
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              handleAnchorJump('#top');
+              jump('#top');
             }}
-            className="font-display text-lg font-extrabold tracking-tight text-ink whitespace-nowrap inline-flex items-center gap-2 min-h-[44px] focus-visible:outline-2"
+            className="font-sans text-sm font-bold tracking-tight text-ink whitespace-nowrap inline-flex items-center gap-2 min-h-[44px]"
           >
-            <span
-              className="inline-block w-2.5 h-2.5 bg-accent shrink-0"
-              aria-hidden="true"
-            />
+            <span className="inline-block w-2 h-2 bg-accent shrink-0" aria-hidden="true" />
             <span>SHLOK TIWARI</span>
           </a>
 
-          <span className="hidden xl:inline-flex items-center gap-2 border-l border-rule pl-4 font-sans text-xs text-muted whitespace-nowrap">
-            <span
-              className="inline-block w-1.5 h-1.5 bg-success rounded-full"
-              aria-hidden="true"
-            />
-            Applied AI &amp; Systems · Mumbai
-          </span>
+          {/* N13 Inline Command Pill */}
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playMechanicalClick();
+              onOpenPalette();
+            }}
+            className="hidden sm:inline-flex items-center gap-2.5 min-h-[44px] px-3.5 rounded-xs border border-rule-2 bg-paper-2 hover:border-ink text-xs text-muted hover:text-ink transition-colors whitespace-nowrap"
+            aria-label="Open command palette"
+          >
+            <Command size={13} className="text-accent shrink-0" aria-hidden="true" />
+            <span>Search or jump</span>
+            <kbd className="kbd-cap">⌘K</kbd>
+          </button>
         </div>
 
-        {/* Desktop Nav Links */}
-        <nav
-          className="hidden lg:flex items-center border-x border-rule"
-          aria-label="Primary sections"
-        >
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary sections">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={(e) => {
                 e.preventDefault();
-                handleAnchorJump(item.href);
+                jump(item.href);
               }}
-              className="px-4 min-h-[64px] inline-flex items-center font-sans font-medium text-xs uppercase tracking-wider text-ink-2 hover:text-ink hover:bg-paper-2 border-r last:border-r-0 border-rule whitespace-nowrap transition-colors duration-150"
+              className="px-3 min-h-[44px] inline-flex items-center font-sans text-xs font-semibold uppercase tracking-wider text-ink-2 hover:text-accent whitespace-nowrap transition-colors"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Controls */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -114,42 +90,11 @@ export default function SiteHeader({
               soundEngine.playDockSwoosh();
               onOpenResume();
             }}
-            className="hidden sm:inline-flex arch-btn arch-btn-secondary arch-btn-compact"
-            aria-label="Open Resume PDF and LaTeX viewer"
+            className="hidden md:inline-flex arch-btn arch-btn-secondary arch-btn-compact"
+            aria-label="Open resume viewer"
           >
-            <FileText size={15} weight="regular" aria-hidden="true" />
+            <FileText size={14} aria-hidden="true" />
             <span>Resume</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              soundEngine.playMechanicalClick();
-              onToggleTheme();
-            }}
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 border border-rule-2 bg-paper hover:bg-paper-2 text-ink transition-colors duration-150 whitespace-nowrap font-sans text-xs"
-            aria-label={isDarkTheme ? 'Switch to light ink-on-paper mode' : 'Switch to dark mode'}
-            title={isDarkTheme ? 'Light mode' : 'Dark mode'}
-          >
-            {isDarkTheme ? (
-              <Sun size={16} weight="regular" aria-hidden="true" />
-            ) : (
-              <Moon size={16} weight="regular" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleToggleSound}
-            className="hidden md:inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-3 border border-rule-2 bg-paper hover:bg-paper-2 text-ink transition-colors duration-150 whitespace-nowrap"
-            aria-label={soundMuted ? 'Enable tactile UI sound' : 'Mute tactile UI sound'}
-            title={soundMuted ? 'Sound off' : 'Sound on'}
-          >
-            {soundMuted ? (
-              <SpeakerSlash size={16} weight="regular" aria-hidden="true" />
-            ) : (
-              <SpeakerHigh size={16} weight="regular" aria-hidden="true" />
-            )}
           </button>
 
           <button
@@ -164,82 +109,74 @@ export default function SiteHeader({
             <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
           </button>
 
-          {/* Mobile Drawer Trigger */}
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="sm:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-rule-2 bg-paper-2 text-ink"
+            aria-label="Open command palette"
+          >
+            <Command size={16} aria-hidden="true" />
+          </button>
+
           <button
             type="button"
             onClick={() => {
               soundEngine.playMechanicalClick();
-              setMobileMenuOpen((prev) => !prev);
+              setMobileOpen((prev) => !prev);
             }}
             className="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] border border-rule-strong bg-paper text-ink"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-panel"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="v2-mobile-nav"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            {mobileMenuOpen ? (
-              <X size={18} weight="bold" aria-hidden="true" />
-            ) : (
-              <List size={18} weight="bold" aria-hidden="true" />
-            )}
+            {mobileOpen ? <X size={18} aria-hidden="true" /> : <List size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Mobile Panel */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-nav-panel"
-          className="lg:hidden border-t border-rule-strong bg-paper"
+      {mobileOpen && (
+        <nav
+          id="v2-mobile-nav"
+          className="lg:hidden border-t border-rule bg-paper arch-shell py-4 flex flex-col divide-y divide-rule"
+          aria-label="Mobile sections"
         >
-          <nav className="arch-shell py-4 flex flex-col divide-y divide-rule" aria-label="Mobile sections">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleAnchorJump(item.href);
-                }}
-                className="min-h-[44px] flex items-center justify-between font-sans font-medium text-xs uppercase tracking-wider text-ink py-3 whitespace-nowrap"
-              >
-                <span>{item.label}</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            ))}
-            <div className="pt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  soundEngine.playDockSwoosh();
-                  onOpenResume();
-                }}
-                className="arch-btn arch-btn-secondary flex-1"
-              >
-                Resume
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  soundEngine.playModalChord();
-                  onOpenContact();
-                }}
-                className="arch-btn flex-1"
-              >
-                Contact
-              </button>
-              <button
-                type="button"
-                onClick={handleToggleSound}
-                className="arch-btn arch-btn-secondary min-w-[44px] px-3"
-                aria-label={soundMuted ? 'Enable sound' : 'Mute sound'}
-              >
-                {soundMuted ? <SpeakerSlash size={16} /> : <SpeakerHigh size={16} />}
-              </button>
-            </div>
-          </nav>
-        </div>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                jump(item.href);
+              }}
+              className="min-h-[44px] flex items-center justify-between font-sans text-xs font-semibold uppercase tracking-wider text-ink"
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ))}
+          <div className="pt-4 flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenResume();
+              }}
+              className="arch-btn arch-btn-secondary flex-1"
+            >
+              Resume
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenContact();
+              }}
+              className="arch-btn flex-1"
+            >
+              Contact
+            </button>
+          </div>
+        </nav>
       )}
     </header>
   );

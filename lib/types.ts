@@ -20,6 +20,14 @@ export interface CodeBlueprint {
   code: string;
 }
 
+export interface ProofReceipt {
+  suiteLabel: string;
+  baseline?: string;
+  verificationNote: string;
+  reproCommand?: string;
+  sourcePath: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -28,7 +36,8 @@ export interface ProjectItem {
   subtitle: string;
   category: 'AI Infrastructure' | 'Developer Tools' | 'Web & 3D';
   year: string;
-  bentoSpan: string;
+  latencyUs?: number;
+  latencyLabel?: string;
   problem: string;
   summary: string;
   outcome: string;
@@ -37,9 +46,9 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   techStack: string[];
   codeBlueprint: CodeBlueprint;
+  proof: ProofReceipt;
   githubUrl?: string;
   repoStatus: string;
-  wireframeShape: 'icosahedron' | 'torus' | 'octahedron' | 'tetrahedron';
 }
 
 export interface ExperienceEntry {

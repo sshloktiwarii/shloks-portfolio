@@ -4,15 +4,14 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Shlok Tiwari — Applied AI & Full-Stack Systems Engineer',
+    name: 'Shlok Tiwari | Local AI Tools & Systems',
     short_name: 'Shlok Tiwari',
     description:
-      'Applied AI infrastructure, AI product tooling, observability pipelines, and interactive WebGL2 engineering workbench.',
+      'Scrollable 3D project rail for local developer tools in Go, Rust, Python, Swift, and TypeScript: VouchProxy, SemCache, AgentVault, Sentinel-AI, VerciLumn, Optics Lab, Horizon, and SIH 2026 PWA.',
     start_url: '/',
     display: 'standalone',
-    orientation: 'portrait',
-    background_color: '#f7f8fc',
-    theme_color: '#2544d6',
+    background_color: '#f1f4f6',
+    theme_color: '#b82924',
     icons: [
       {
         src: '/icon.svg',

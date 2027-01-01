@@ -2,39 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shlok Sachindra Tiwari - Resume</title>
     <style>
-        @font-face {
-            font-family: 'Computer Modern Serif';
-            src: url('/fonts/cmu/cmunrm.woff') format('woff');
-            font-weight: normal;
-            font-style: normal;
-        }
-
-        @font-face {
-            font-family: 'Computer Modern Serif';
-            src: url('/fonts/cmu/cmunbx.woff') format('woff');
-            font-weight: bold;
-            font-style: normal;
-        }
-
-        @font-face {
-            font-family: 'Computer Modern Serif';
-            src: url('/fonts/cmu/cmunti.woff') format('woff');
-            font-weight: normal;
-            font-style: italic;
-        }
-
-        @font-face {
-            font-family: 'Computer Modern Serif';
-            src: url('/fonts/cmu/cmunbi.woff') format('woff');
-            font-weight: bold;
-            font-style: italic;
-        }
-
         @page {
             size: letter;
-            margin: 0.35in 0.42in;
+            margin: 0.45in 0.5in;
         }
 
         * {
@@ -44,28 +17,36 @@
         }
 
         body {
-            font-family: 'Computer Modern Serif', 'Latin Modern Roman', 'Times New Roman', serif;
-            font-size: 9.6pt;
-            line-height: 1.18;
+            font-family: 'Latin Modern Roman', 'Computer Modern', 'CMU Serif', 'Times New Roman', Georgia, serif;
+            font-size: 10pt;
+            line-height: 1.24;
             color: #000;
             background: #fff;
-            padding: 0.35in 0.42in;
+            padding: 0.45in 0.5in;
             max-width: 8.5in;
             margin: 0 auto;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* HEADER (Samantha Andow & Jeffrey Wu style) */
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
         .header {
             text-align: center;
-            margin-bottom: 5pt;
+            margin-bottom: 10pt;
         }
 
         .name {
-            font-size: 19pt;
+            font-size: 22pt;
             font-weight: normal;
-            letter-spacing: 0.02em;
-            margin-bottom: 2pt;
+            letter-spacing: 0.01em;
+            margin-bottom: 4pt;
         }
 
         .contact-links {
@@ -73,145 +54,91 @@
             justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 6pt;
-            font-size: 8.8pt;
-            margin-bottom: 3pt;
+            gap: 4pt;
+            font-size: 9pt;
         }
 
-        .contact-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 2pt;
+        .sep {
+            color: #333;
+            margin: 0 2pt;
         }
 
-        /* LaTeX hyperref styled links (cyan boxed aesthetic from Sam Dow & Jeffrey Wu) */
-        a.tex-link {
-            color: #000;
-            text-decoration: none;
-            border: 0.65pt solid #00aaaa;
-            padding: 0.5pt 2.5pt;
-            border-radius: 1.5pt;
-            font-size: 8.2pt;
-            line-height: 1;
-            display: inline-block;
-            vertical-align: middle;
-            transition: all 0.15s ease;
-        }
-
-        a.tex-link:hover {
-            background: #e0f7f7;
-            border-color: #008888;
-        }
-
-        /* 1-Sentence Summary (Jeffrey Wu style) */
-        .summary-bar {
-            font-size: 8.8pt;
-            font-style: italic;
-            color: #222;
-            text-align: center;
-            padding: 1.5pt 0;
-            margin-bottom: 4pt;
-            border-top: 0.5pt solid #bbb;
-            border-bottom: 0.5pt solid #bbb;
-        }
-
-        /* SECTION HEADERS (LaTeX \section* + \hrulefill style) */
         .section {
-            margin-top: 5pt;
+            margin-top: 8pt;
         }
 
         .section-header {
-            font-size: 10.5pt;
-            font-weight: bold;
-            margin-bottom: 3pt;
-            display: flex;
-            align-items: center;
-            gap: 6pt;
+            font-size: 11pt;
+            font-weight: normal;
+            font-variant: small-caps;
+            letter-spacing: 0.03em;
+            border-bottom: 0.75pt solid #000;
+            padding-bottom: 1.5pt;
+            margin-bottom: 5pt;
         }
 
-        .section-title {
-            white-space: nowrap;
-        }
-
-        .section-rule {
-            flex-grow: 1;
-            height: 0.6pt;
-            background-color: #000;
-        }
-
-        /* ENTRIES & ITEMS */
         .entry {
-            margin-bottom: 4pt;
+            margin-bottom: 6pt;
         }
 
-        .entry-top {
+        .entry-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-size: 9.6pt;
+            gap: 12pt;
         }
 
         .entry-title {
             font-weight: bold;
         }
 
-        .entry-date {
-            font-size: 8.8pt;
-            font-weight: normal;
-            white-space: nowrap;
+        .entry-sub {
+            font-style: italic;
+            font-size: 9.2pt;
+            margin-bottom: 2pt;
         }
 
-        .entry-sub {
+        .entry-meta {
+            white-space: nowrap;
+            font-size: 9.2pt;
+        }
+
+        .project-header {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            font-size: 9.1pt;
+            gap: 12pt;
+            font-size: 9.4pt;
+            margin-bottom: 2pt;
+        }
+
+        .project-tech {
             font-style: italic;
-            margin-bottom: 1.5pt;
         }
 
-        .entry-location {
-            font-style: normal;
-            font-size: 8.8pt;
+        .project-right {
+            white-space: nowrap;
+            font-size: 9.2pt;
         }
 
-        /* BULLETS */
         ul {
             list-style-type: disc;
-            margin-left: 12pt;
+            margin-left: 15pt;
         }
 
         li {
-            font-size: 9pt;
-            line-height: 1.15;
-            margin-bottom: 1.2pt;
-            text-align: justify;
-        }
-
-        /* SKILLS TABLE / INLINE */
-        .skills-container {
             font-size: 9.1pt;
-            line-height: 1.22;
+            line-height: 1.24;
+            margin-bottom: 2pt;
         }
 
-        .skill-group {
-            margin-bottom: 1.2pt;
+        .skills-list {
+            font-size: 9.2pt;
+            line-height: 1.32;
         }
 
-        .skill-name {
-            font-weight: bold;
-        }
-
-        .project-header-inline {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            font-size: 9.4pt;
-            margin-bottom: 1pt;
-        }
-
-        .project-name {
-            font-weight: bold;
+        .skill-row {
+            margin-bottom: 1.5pt;
         }
 
         @media print {
@@ -223,147 +150,123 @@
 </head>
 <body>
 
-    <!-- HEADER (Samantha Andow / Jeffrey Wu format) -->
-    <div class="header">
-        <div class="name">Shlok Sachindra Tiwari</div>
+    <header class="header">
+        <h1 class="name">Shlok Sachindra Tiwari</h1>
         <div class="contact-links">
-            <span class="contact-item">+91 9321616646</span>
-            <span>&bull;</span>
-            <span class="contact-item">shlok.tiwari.dev@gmail.com</span>
-            <span>&bull;</span>
-            <span class="contact-item"><a href="https://shloktiwari.dev" target="_blank" class="tex-link">shloktiwari.dev</a></span>
-            <span>&bull;</span>
-            <span class="contact-item"><a href="https://github.com/sshloktiwarii" target="_blank" class="tex-link">github.com/sshloktiwarii</a></span>
-            <span>&bull;</span>
-            <span class="contact-item"><a href="https://linkedin.com/in/shlok-tiwari-36368a3a1" target="_blank" class="tex-link">linkedin.com/in/shlok-tiwari</a></span>
+            <span>+91 9321616646</span>
+            <span class="sep">|</span>
+            <a href="mailto:shlok.tiwari.dev@gmail.com">shlok.tiwari.dev@gmail.com</a>
+            <span class="sep">|</span>
+            <a href="https://shloktiwari.dev" target="_blank" rel="noopener noreferrer">shloktiwari.dev</a>
+            <span class="sep">|</span>
+            <a href="https://github.com/sshloktiwarii" target="_blank" rel="noopener noreferrer">github.com/sshloktiwarii</a>
+            <span class="sep">|</span>
+            <a href="https://www.linkedin.com/in/shlok-tiwari-36368a3a1/" target="_blank" rel="noopener noreferrer">linkedin.com/in/shlok-tiwari</a>
         </div>
-        <div class="summary-bar">
-            Core systems developer and toolmaker focused on low-level performance, asynchronous runtime internals, and sovereign developer tooling across Rust, Go, and Darwin/POSIX kernels
-        </div>
-    </div>
+    </header>
 
-    <!-- EDUCATION -->
-    <div class="section">
-        <div class="section-header">
-            <span class="section-title">Education</span>
-            <span class="section-rule"></span>
-        </div>
+    <section class="section">
+        <h2 class="section-header">Education</h2>
         <div class="entry">
-            <div class="entry-top">
-                <span class="entry-title">SVKM's NMIMS Mukesh Patel School of Technology Management &amp; Engineering</span>
-                <span class="entry-date">2026 &ndash; 2030 (Expected)</span>
+            <div class="entry-row">
+                <span class="entry-title">SVKM&rsquo;s NMIMS Mukesh Patel School of Technology Management &amp; Engineering</span>
+                <span class="entry-meta">Mumbai, India</span>
             </div>
-            <div class="entry-sub">
-                <span>Bachelor of Technology (B.Tech) in Computer Engineering</span>
-                <span class="entry-location">Mumbai, India</span>
+            <div class="entry-row entry-sub">
+                <span>Bachelor of Technology (B.Tech) in Computer Engineering (1st Year)</span>
+                <span class="entry-meta">2026 &ndash; 2030 (Expected)</span>
             </div>
             <ul>
-                <li>Coursework &amp; Research: Computer systems architecture, operating systems kernels, memory hierarchy, asynchronous runtimes, and low-level algorithms</li>
-                <li>Knowledge Infrastructure: Maintained an interconnected Obsidian knowledge vault documenting OS internals, AST parsers, and distributed consensus models</li>
-                <li>Campus Involvement: Active technical contributor focusing on local-first compute, sovereign developer tools, and competitive engineering hackathons</li>
+                <li><strong>Relevant Focus:</strong> Computer Systems Architecture, Operating Systems, Data Structures &amp; Algorithms, Computer Networks</li>
             </ul>
         </div>
-    </div>
+    </section>
 
-    <!-- SKILLS -->
-    <div class="section">
-        <div class="section-header">
-            <span class="section-title">Skills</span>
-            <span class="section-rule"></span>
+    <section class="section">
+        <h2 class="section-header">Technical Skills</h2>
+        <div class="skills-list">
+            <div class="skill-row"><strong>Languages:</strong> Go, Rust, Python, Swift, TypeScript, JavaScript, C, C++, SQL, HTML5/CSS3</div>
+            <div class="skill-row"><strong>Systems &amp; Web:</strong> Tokio (Async Rust), SQLite (WAL), FastAPI, React, Next.js, Metal, ScreenCaptureKit, Three.js / WebGL2, IndexedDB</div>
+            <div class="skill-row"><strong>AI &amp; Dev Tooling:</strong> Ollama, NVIDIA NIM, Git, GitHub Actions (CI/CD), GoReleaser, Homebrew, Docker, Pytest, XCTest</div>
         </div>
-        <div class="skills-container">
-            <div class="skill-group">
-                <span class="skill-name">Languages:</span> Rust | Go | Python | C | C++ | TypeScript | JavaScript | SQL | HTML5 / CSS3
-            </div>
-            <div class="skill-group">
-                <span class="skill-name">Systems &amp; Runtimes:</span> Tokio (Async Rust) | Darwin Mach Microkernel C-Bindings | POSIX PTY | SQLite (WAL) | TimescaleDB | WebGL2 / GLSL
-            </div>
-            <div class="skill-group">
-                <span class="skill-name">Infrastructure &amp; Tooling:</span> Homebrew Tap | Git | GitHub Actions (CI/CD) | Content-Addressed Storage (CAS) | SIMD BLAKE3 | Docker | Ollama
-            </div>
-        </div>
-    </div>
+    </section>
 
-    <!-- WORK & SYSTEMS ENGINEERING EXPERIENCE -->
-    <div class="section">
-        <div class="section-header">
-            <span class="section-title">Systems Engineering &amp; Open-Source Experience</span>
-            <span class="section-rule"></span>
-        </div>
+    <section class="section">
+        <h2 class="section-header">Engineering Projects</h2>
+
         <div class="entry">
-            <div class="entry-top">
-                <span class="entry-title">Independent Open-Source Systems Research &amp; Tooling</span>
-                <span class="entry-date">2024 &ndash; Present</span>
-            </div>
-            <div class="entry-sub">
-                <span>Core Systems Developer &amp; Toolmaker</span>
-                <span class="entry-location">Remote / Local Infrastructure</span>
+            <div class="project-header">
+                <span><strong>VouchProxy (v1.1.0)</strong> | <span class="project-tech">Go, Local HTTP/TLS Proxy, GitHub Actions CI, GoReleaser</span></span>
+                <a class="project-right" href="https://github.com/sshloktiwarii/vouchproxy" target="_blank" rel="noopener noreferrer">github.com/sshloktiwarii/vouchproxy</a>
             </div>
             <ul>
-                <li>
-                    <strong>SemCache</strong> &ndash; <em>High-Throughput Local Caching Reverse Proxy for LLMs:</em> 
-                    Engineered in-process HTTP reverse proxy gateway in Rust (Tokio) with SIMD BLAKE3 prompt hashing and sharded DashMap request coalescing, achieving &lt; 1.5ms L1 cache lookups and eliminating upstream thundering herds
-                </li>
-                <li>
-                    <strong>AgentVault V4</strong> &ndash; <em>Autonomous Agent Filesystem Flight Recorder &amp; CAS Engine:</em> 
-                    Architected uncrashable filesystem flight recorder in pure Rust providing content-addressed storage (CAS) rollback with sub-millisecond atomic snapshot capture for autonomous coding agents, eliminating filesystem corruption during unexpected exits
-                </li>
-                <li>
-                    <strong>Sentinel-AI v1.0.1</strong> &ndash; <em>Microkernel Telemetry &amp; Memory Daemon for Local LLMs:</em> 
-                    Built and packaged Homebrew CLI daemon binding directly to Darwin Mach microkernel C-APIs (<code>host_statistics64</code>), polling wired memory and swap pressure in ~10 &mu;s at &lt; 0.02% idle CPU utilization to prevent kernel OOM panics
-                </li>
-                <li>
-                    <strong>LLM-Observer</strong> &ndash; <em>Distributed Agent Telemetry &amp; Event Ingestion Gateway:</em> 
-                    Implemented high-concurrency TCP/HTTP event ingestion gateway in Go backed by TimescaleDB hypertables, processing real-time execution waterfall profiles for multi-agent chains with &lt; 1.0ms ingestion latency
-                </li>
+                <li>Built a local Go proxy that runs AI coding agents with fake API tokens and swaps in real keys in memory only for allowed API hosts, blocking key leaks with <strong>0.039 ms</strong> proxy overhead (&lt;15 ms startup) and bounded 64 KB streaming buffers.</li>
+                <li>Tested across <strong>500+ parallel requests</strong> with Go&rsquo;s race detector; automated 3-OS CI builds (Linux, macOS, Windows with <em>go vet</em> and <em>govulncheck</em>) and GoReleaser static binaries (<strong>~8.6 MB</strong>).</li>
             </ul>
         </div>
-    </div>
 
-    <!-- KEY SYSTEMS PROJECTS -->
-    <div class="section">
-        <div class="section-header">
-            <span class="section-title">Key Projects &amp; Graphics Systems</span>
-            <span class="section-rule"></span>
-        </div>
         <div class="entry">
-            <div class="project-header-inline">
-                <div>
-                    <span class="project-name">Deterministic 3D Physics &amp; Numerical Integrator Engine</span>
-                </div>
-                <span class="entry-date">2025</span>
+            <div class="project-header">
+                <span><strong>SemCache</strong> | <span class="project-tech">Rust, Tokio, Axum, BLAKE3, SQLite WAL</span></span>
+                <a class="project-right" href="https://github.com/sshloktiwarii/SemCache" target="_blank" rel="noopener noreferrer">github.com/sshloktiwarii/SemCache</a>
             </div>
             <ul>
-                <li>Constructed interactive 3D simulation engine implementing symplectic Verlet and 4th-order Runge-Kutta (RK4) numerical integrators, eliminating long-term energy drift across non-linear harmonic oscillators and magnetic levitation</li>
-                <li>Engineered custom GLSL vertex and fragment shaders calculating real-time perturbation vectors while sustaining locked 120 FPS frame rate on high-refresh displays with zero garbage-collection pauses</li>
+                <li>Built an OpenAI-compatible Rust proxy that sorts JSON keys, hashes prompts with BLAKE3 for <strong>&lt;1.5 ms</strong> local SQLite cache hits (vs. 1&ndash;5 ms Redis round-trips), and merges identical in-flight requests so parallel agents only call the API once.</li>
+                <li>Added automatic rate-limit backoff on upstream HTTP 429 errors and fail-open SQLite storage; verified behavior across <strong>39 passing Cargo tests</strong> (33 unit tests, 5 stall/concurrency soak tests, and 1 live load-backoff test).</li>
             </ul>
         </div>
+
         <div class="entry">
-            <div class="project-header-inline">
-                <div>
-                    <span class="project-name">Cognitive Gaming Platform (Smart India Hackathon 2026)</span>
-                </div>
-                <span class="entry-date">2026</span>
+            <div class="project-header">
+                <span><strong>Sentinel-AI (v1.0.1)</strong> | <span class="project-tech">Python, macOS System Calls, FastAPI, Next.js, Homebrew</span></span>
+                <a class="project-right" href="https://github.com/sshloktiwarii/Sentinel" target="_blank" rel="noopener noreferrer">github.com/sshloktiwarii/Sentinel</a>
             </div>
             <ul>
-                <li>Architected offline-first Progressive Web App infrastructure with client-side IndexedDB caching and service worker lifecycle management, enabling full game evaluation and regional localization with zero network dependency</li>
+                <li>Built a macOS memory watchdog in Python calling macOS C memory APIs directly via <em>ctypes</em> (<strong>~10 &micro;s</strong> per check at <strong>&lt;0.02%</strong> idle CPU vs. 9.8&ndash;14.5 ms shell commands) to warn before local AI models trigger heavy SSD swap.</li>
+                <li>Added runaway process pausing (SIGSTOP/SIGCONT), token-speed alerts, a menu bar app, a live FastAPI/Next.js dashboard, and Homebrew packaging backed by <strong>190 passing pytest tests</strong> (5.62 s).</li>
             </ul>
         </div>
-    </div>
 
-    <!-- HONORS & COMPETITIVE ENGINEERING -->
-    <div class="section">
-        <div class="section-header">
-            <span class="section-title">Honors &amp; Competitive Engineering</span>
-            <span class="section-rule"></span>
+        <div class="entry">
+            <div class="project-header">
+                <span><strong>VerciLumn</strong> | <span class="project-tech">Swift 5.10, Metal, ScreenCaptureKit, AppleScript</span></span>
+                <a class="project-right" href="https://github.com/sshloktiwarii/VerciLumn" target="_blank" rel="noopener noreferrer">github.com/sshloktiwarii/VerciLumn</a>
+            </div>
+            <ul>
+                <li>Built a native macOS desktop and lock-screen overlay capturing live system audio via ScreenCaptureKit to drive Metal shaders, audio-reactive backdrops, and word-synced LRCLIB lyrics for Spotify and Apple Music.</li>
+                <li>Added interactive lyric-seek and playback scrub controls via AppleScript and validated lyric parsing, caching, and overlay window modes across <strong>23 passing XCTest tests</strong> (0.95 s).</li>
+            </ul>
         </div>
+
+        <div class="entry">
+            <div class="project-header">
+                <span><strong>3D Optical Waveguide &amp; Physics Simulator</strong> | <span class="project-tech">TypeScript, Three.js, WebGL2, Python</span></span>
+                <span class="project-right">Interactive Simulation</span>
+            </div>
+            <ul>
+                <li>Built an interactive 3D optical fiber ray-tracing simulator in TypeScript (Three.js) and Python modeling Snell&rsquo;s law, total internal reflection, and fiber bending loss at <strong>120 FPS</strong>, backed by a <strong>1,000-ray</strong> automated physics test suite.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="project-header">
+                <span><strong>Horizon</strong> | <span class="project-tech">Python/Node.js, Obsidian Markdown, Ollama, NVIDIA NIM, React</span></span>
+                <span class="project-right">Local-First Productivity</span>
+            </div>
+            <ul>
+                <li>Built a local-first goal-tracking and daily check-in daemon backed by a two-way Obsidian Markdown vault mirror, Ollama and NVIDIA NIM summary generation, and a React web UI.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-header">Honors &amp; Competitive Engineering</h2>
         <ul>
-            <li><strong>Cathcon Technical Hackathon:</strong> Secured 1st Place Overall in 48-hour competitive technical sprint, architecting low-latency full-stack system under strict evaluation (2025)</li>
-            <li><strong>Smart India Hackathon (SIH 2026):</strong> Participated, designing low-latency offline PWA architecture for Problem 26003 (2026)</li>
-            <li><strong>GDG KalaKriti (The Designathon):</strong> Competed focusing on human-computer interface ergonomics, responsive fluid typography, and design systems (2026)</li>
-            <li><strong>Model United Nations (MUN):</strong> Head of Media Operations &amp; Logistics (2-Year Tenure), directed digital streaming workflows and conference technical infrastructure (2024 &ndash; 2026)</li>
+            <li><strong>Cathcon Technical Hackathon (2025):</strong> Secured <strong>1st Place Overall</strong> in a 48-hour technical sprint under live architecture review.</li>
+            <li><strong>Smart India Hackathon (SIH 2026) &ndash; Cognitive Gaming PWA:</strong> Participated (Problem 26003); built an offline-first Progressive Web App using client-side IndexedDB caching and service workers for zero-network gameplay and regional localization.</li>
+            <li><strong>GDG KalaKriti Designathon (2026):</strong> Competed on human-computer interface ergonomics, responsive fluid typography, and accessible design systems.</li>
         </ul>
-    </div>
+    </section>
 
 </body>
 </html>

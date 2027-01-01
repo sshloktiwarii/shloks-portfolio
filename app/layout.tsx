@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL = 'https://shloktiwari.dev';
-const SITE_TITLE = 'Shlok Tiwari | Core Systems & Applied AI Engineer';
+const SITE_TITLE = 'Shlok Tiwari | Local AI Tools & Systems';
 const SITE_DESCRIPTION =
-  'Core systems developer & toolmaker Shlok Sachindra Tiwari: Rust LLM caching, CAS rollback, Mach memory daemons, Go telemetry, and WebGL2/TypeScript apps.';
+  'Shlok Sachindra Tiwari, 1st-year B.Tech Computer Engineering student building local developer tools in Go, Rust, Python, Swift, and TypeScript, presented on a scrollable 3D project rail.';
 
-const CLARITY_ID = 'zs1ezhdxwi';
+const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || '';
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -32,8 +32,7 @@ const personJsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   jobTitle: 'Core Systems Developer & Applied AI Engineer',
-  description:
-    'Core systems developer and toolmaker focused on low-level performance, asynchronous runtime internals, and sovereign developer tooling across Rust, Go, and Darwin/POSIX kernels.',
+  description: SITE_DESCRIPTION,
   email: 'mailto:shlok.tiwari.dev@gmail.com',
   sameAs: [
     'https://github.com/sshloktiwarii',
@@ -48,91 +47,23 @@ const personJsonLd = {
     addressLocality: 'Mumbai',
     addressCountry: 'IN',
   },
-  knowsAbout: [
-    'Rust',
-    'Go',
-    'Python',
-    'C',
-    'C++',
-    'TypeScript',
-    'JavaScript',
-    'SQL',
-    'HTML5',
-    'CSS3',
-    'Tokio',
-    'Darwin Mach Microkernel',
-    'POSIX PTY',
-    'SQLite (WAL)',
-    'TimescaleDB',
-    'WebGL2',
-    'GLSL',
-    'Homebrew',
-    'Git',
-    'GitHub Actions',
-    'Content-Addressed Storage',
-    'SIMD BLAKE3',
-    'Docker',
-    'Ollama',
-    'Systems Architecture',
-    'Operating Systems',
-    'Asynchronous Runtimes',
-    'Progressive Web Apps',
-  ],
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem('portfolio_theme');document.documentElement.classList.toggle('theme-dark',s==='dark');}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
-  keywords: [
-    'Shlok Sachindra Tiwari',
-    'Shlok Tiwari',
-    'Core Systems Developer',
-    'Applied AI Engineer',
-    'Rust',
-    'Go',
-    'Python',
-    'TypeScript',
-    'Tokio',
-    'Darwin Mach',
-    'SQLite WAL',
-    'TimescaleDB',
-    'WebGL2',
-    'SemCache',
-    'AgentVault',
-    'Sentinel-AI',
-    'LLM-Observer',
-    "SVKM's NMIMS MPSTME",
-  ],
+  alternates: { canonical: SITE_URL },
   authors: [{ name: 'Shlok Sachindra Tiwari', url: SITE_URL }],
   creator: 'Shlok Sachindra Tiwari',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: 'Shlok Tiwari',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: SITE_TITLE }],
     locale: 'en_US',
     type: 'website',
   },
@@ -140,14 +71,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: SITE_TITLE,
-      },
-    ],
+    images: ['/og-image.png'],
     creator: '@sshloktiwarii',
   },
   icons: {
@@ -165,23 +89,18 @@ export const viewport: Viewport = {
   maximumScale: 5,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f8fc' },
-    { media: '(prefers-color-scheme: dark)', color: '#141720' },
+    { media: '(prefers-color-scheme: light)', color: '#f1f4f6' },
+    { media: '(prefers-color-scheme: dark)', color: '#13161b' },
   ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-      suppressHydrationWarning
-    >
-      <body suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -189,9 +108,11 @@ export default function RootLayout({
           }}
         />
         {children}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
-          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${CLARITY_ID}");`}
-        </Script>
+        {CLARITY_ID && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`if(!navigator.doNotTrack||navigator.doNotTrack==='0'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");}`}
+          </Script>
+        )}
       </body>
     </html>
   );

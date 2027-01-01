@@ -1,26 +1,8 @@
-/* Hallmark · genre: editorial · macrostructure: Workbench · theme: custom (Architectural Brutalist · paper oklch(98.2% 0.004 255) · accent oklch(46% 0.195 264) ultramarine · Cabinet Grotesk + Geist + Geist Mono · axes: light / grotesk-heavy / cool-ultramarine) · enrichment: E5 interactive workbench · nav: N7-brutal · footer: Ft2 */
-
 @import '../tokens.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('/fonts/cabinet-grotesk/CabinetGrotesk-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Cabinet Grotesk';
-  src: url('/fonts/cabinet-grotesk/CabinetGrotesk-Extrabold.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
 
 @layer base {
   *,
@@ -33,7 +15,7 @@
     font-size: 16px;
     overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 84px;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
@@ -48,14 +30,9 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
-    font-weight: 400;
     line-height: 1.6;
     caret-color: var(--color-accent);
-    transition: background-color var(--dur-short) var(--ease-out),
-                color var(--dur-short) var(--ease-out);
   }
-
-
 
   h1,
   h2,
@@ -66,7 +43,7 @@
     font-family: var(--font-display);
     font-style: normal;
     color: var(--color-ink);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.035em;
     line-height: 1.04;
     overflow-wrap: anywhere;
     min-width: 0;
@@ -90,23 +67,6 @@
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-paper-2);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-rule-2);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-2);
-  }
 }
 
 @layer components {
@@ -116,12 +76,32 @@
 
   .arch-shell {
     width: 100%;
-    max-width: 1360px;
+    max-width: 1380px;
     margin-inline: auto;
     padding-inline: clamp(1rem, 3.5vw, 2.5rem);
   }
 
-  /* Primary & Secondary Architectural Controls (8 interactive states) */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: var(--space-sm);
+    z-index: var(--z-modal);
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-weight: 700;
+    font-size: var(--text-xs);
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: var(--space-sm);
+  }
+
+  .hero-enter {
+    animation: hero-rise 420ms var(--ease-out) both;
+  }
+
   .arch-btn {
     display: inline-flex;
     align-items: center;
@@ -133,23 +113,23 @@
     font-size: var(--text-sm);
     font-weight: 600;
     white-space: nowrap;
-    border: var(--rule-hairline) solid var(--color-rule-strong);
-    background: var(--color-ink);
-    color: var(--color-paper);
-    border-radius: var(--radius-none);
+    border: var(--rule-hairline) solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    border-radius: var(--radius-xs);
     cursor: pointer;
     text-decoration: none;
     transition: background-color var(--dur-micro) var(--ease-out),
-                color var(--dur-micro) var(--ease-out),
-                border-color var(--dur-micro) var(--ease-out),
-                transform var(--dur-micro) var(--ease-out);
+      color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .arch-btn:hover:not(:disabled) {
-      background: var(--color-accent);
-      border-color: var(--color-accent);
-      color: var(--color-accent-ink);
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-paper);
       transform: translateY(-1px);
     }
   }
@@ -165,31 +145,31 @@
   }
 
   .arch-btn[data-state='loading'] {
-    opacity: 0.85;
+    opacity: 0.84;
     cursor: progress;
   }
 
   .arch-btn[data-state='error'] {
     background: var(--color-error);
     border-color: var(--color-error);
-    color: var(--color-accent-ink);
+    color: var(--color-error-ink);
   }
 
   .arch-btn[data-state='success'] {
     background: var(--color-success);
     border-color: var(--color-success);
-    color: var(--color-accent-ink);
+    color: var(--color-success-ink);
   }
 
   .arch-btn-secondary {
-    background: var(--color-paper);
+    background: var(--color-paper-2);
     color: var(--color-ink);
     border-color: var(--color-rule-2);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .arch-btn-secondary:hover:not(:disabled) {
-      background: var(--color-paper-2);
+      background: var(--color-paper-3);
       border-color: var(--color-ink);
       color: var(--color-ink);
     }
@@ -205,7 +185,29 @@
     text-transform: uppercase;
   }
 
-  /* Native <dialog> centering and backdrop */
+  .kbd-cap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-rule-2);
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+  }
+
+  .kbd-cap-active {
+    border-color: var(--color-accent-ink);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+  }
+
   dialog.arch-dialog {
     position: fixed;
     inset: 0;
@@ -217,7 +219,7 @@
     background: var(--color-paper);
     color: var(--color-ink);
     overflow: hidden;
-    border-radius: var(--radius-none);
+    border-radius: var(--radius-xs);
   }
 
   dialog.arch-dialog--wide {
@@ -225,42 +227,39 @@
     max-height: min(92dvh, 920px);
   }
 
+  dialog.arch-dialog--palette {
+    width: min(94vw, 620px);
+    max-height: min(76dvh, 640px);
+  }
+
+  dialog.arch-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
   dialog.arch-dialog::backdrop {
     background: var(--color-scrim);
-    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 
   dialog.arch-dialog[open] {
     animation: arch-dialog-in var(--dur-short) var(--ease-out);
   }
 
-  /* Infinite Pausable Tech Marquee */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: arch-marquee 38s linear infinite;
-  }
-
-  .marquee-wrap:hover .marquee-track,
-  .marquee-wrap:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
-  /* Form Controls (no-layout-shift border contract) */
   .arch-input {
     width: 100%;
     min-height: 44px;
-    padding: 0.625rem 2.25rem 0.625rem 0.875rem;
+    padding: 0.625rem 0.875rem;
     border: var(--rule-hairline) solid var(--color-rule-2);
     outline: 2px solid transparent;
     outline-offset: 1px;
-    background: var(--color-paper);
+    background: var(--color-paper-2);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-sm);
-    border-radius: var(--radius-none);
+    border-radius: var(--radius-xs);
     transition: background-color var(--dur-micro) var(--ease-out),
-                border-color var(--dur-micro) var(--ease-out);
+      border-color var(--dur-micro) var(--ease-out);
   }
 
   .arch-input::placeholder {
@@ -269,14 +268,14 @@
 
   @media (hover: hover) and (pointer: fine) {
     .arch-input:hover:not(:disabled) {
-      background: var(--color-paper-2);
+      background: var(--color-paper-3);
     }
   }
 
   .arch-input:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 1px;
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
   }
 
   .arch-input[aria-invalid='true'] {
@@ -292,10 +291,8 @@
   textarea.arch-input {
     min-height: 7rem;
     resize: vertical;
-    padding-top: 0.75rem;
   }
 
-  /* Resume Dock Styling */
   .resume-dock-body {
     display: flex;
     flex-direction: column;
@@ -318,6 +315,29 @@
     border: var(--rule-hairline) solid var(--color-rule-2);
     background: var(--color-paper);
   }
+
+  .trace-rule-bg {
+    background-image: linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Forced-Colors safe active tab indicator (shape + color, never color alone) */
+  [role='tab'][aria-selected='true'] {
+    position: relative;
+    border-bottom: 3px solid currentColor;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes arch-dialog-in {
@@ -331,30 +351,20 @@
   }
 }
 
-@keyframes arch-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  .hero-enter {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 150ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 150ms !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,488 +1,163 @@
-// Procedural Web Audio API Sound Synthesizer
-// Zero AI Slop: 0 KB Media Files, 100% Mathematically Synthesized Mechanical Feedback
-// Fully compliant with browser Autoplay Policies (AudioContext unlocked strictly on user gesture)
+// Minimal Web Audio tactile feedback synthesizer with safe storage access and teardown.
+
+function readMutedFlag(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem('motion_sound_muted') === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function writeMutedFlag(value: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem('motion_sound_muted', String(value));
+  } catch {
+    // Storage unavailable in restricted/sandboxed contexts.
+  }
+}
 
 class SoundSynthesizer {
   private ctx: AudioContext | null = null;
-  private isMuted: boolean = false;
-  private hasInteracted: boolean = false;
-  private warpOsc1: OscillatorNode | null = null;
-  private warpOsc2: OscillatorNode | null = null;
-  private warpGain: GainNode | null = null;
+  private isMuted: boolean;
+  private isInitialized = false;
+  private unlockHandler: (() => void) | null = null;
 
   constructor() {
+    this.isMuted = readMutedFlag();
     if (typeof window !== 'undefined') {
-      const storedMute = window.sessionStorage.getItem('motion_sound_muted');
-      this.isMuted = storedMute === 'true';
-
-      // One-time gesture listener to unlock Web Audio context without console warnings
-      const unlockAudio = () => {
-        this.hasInteracted = true;
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-        window.removeEventListener('pointerdown', unlockAudio);
-        window.removeEventListener('keydown', unlockAudio);
-        window.removeEventListener('touchstart', unlockAudio);
+      const unlock = () => {
+        this.initContext();
+        this.detachUnlockListeners();
       };
-
-      window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-      window.addEventListener('keydown', unlockAudio, { once: true, passive: true });
-      window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+      this.unlockHandler = unlock;
+      window.addEventListener('pointerdown', unlock, { passive: true, once: true });
+      window.addEventListener('keydown', unlock, { passive: true, once: true });
     }
   }
 
-  private initContext(canCreate: boolean = false): AudioContext | null {
-    if (typeof window === 'undefined') return null;
+  private detachUnlockListeners(): void {
+    if (!this.unlockHandler || typeof window === 'undefined') return;
+    window.removeEventListener('pointerdown', this.unlockHandler);
+    window.removeEventListener('keydown', this.unlockHandler);
+    this.unlockHandler = null;
+  }
 
-    // Never instantiate before a user gesture unless explicitly triggered by click/interaction
-    if (!this.ctx && (this.hasInteracted || canCreate)) {
+  private initContext(): void {
+    if (this.isInitialized || typeof window === 'undefined') return;
+    try {
       const AudioCtx =
         window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
-        try {
-          this.ctx = new AudioCtx();
-        } catch {
-          return null;
-        }
+        this.ctx = new AudioCtx();
+        this.isInitialized = true;
       }
+    } catch {
+      this.isInitialized = false;
     }
+  }
 
-    if (this.ctx && this.ctx.state === 'suspended' && (this.hasInteracted || canCreate)) {
-      this.ctx.resume().catch(() => {});
+  private ensureContext(): AudioContext | null {
+    if (this.isMuted) return null;
+    if (!this.ctx) this.initContext();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {
+        // Ignore browser autoplay block.
+      });
     }
-
     return this.ctx;
-  }
-
-  public registerUserGesture(): void {
-    this.hasInteracted = true;
-    this.initContext(true);
-  }
-
-  public toggleMute(): boolean {
-    this.registerUserGesture();
-    this.isMuted = !this.isMuted;
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem('motion_sound_muted', String(this.isMuted));
-    }
-    if (!this.isMuted) {
-      this.playMechanicalClick();
-    }
-    return this.isMuted;
-  }
-
-  public setMuted(muted: boolean): void {
-    this.isMuted = muted;
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem('motion_sound_muted', String(this.isMuted));
-    }
   }
 
   public getMutedState(): boolean {
     return this.isMuted;
   }
 
-  // Micro-tactile blip for button hover (active strictly after first user gesture)
-  public playHoverBlip(freq: number = 720): void {
-    if (this.isMuted || !this.hasInteracted) return;
-    const ctx = this.initContext(false);
-    if (!ctx || ctx.state !== 'running') return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, ctx.currentTime + 0.025);
-
-      gain.gain.setValueAtTime(0.018, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.025);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.025);
-    } catch {
-      // Graceful silence
-    }
+  public toggleMute(): boolean {
+    this.isMuted = !this.isMuted;
+    writeMutedFlag(this.isMuted);
+    if (!this.isMuted) this.playMechanicalClick();
+    return this.isMuted;
   }
 
-  // Precision mechanical snap for selections / toggles (explicit user gesture)
   public playMechanicalClick(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
+    const ctx = this.ensureContext();
     if (!ctx) return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1400, ctx.currentTime);
-      filter.Q.setValueAtTime(3.5, ctx.currentTime);
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(220, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.04);
-
-      gain.gain.setValueAtTime(0.06, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.04);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.04);
-    } catch {
-      // Graceful silence
-    }
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(640, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.032);
+    gain.gain.setValueAtTime(0.055, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.042);
   }
 
-  // Modal open chord (harmonic chime upon explicit user click)
-  public playModalChord(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
+  public playHoverBlip(freq = 680): void {
+    const ctx = this.ensureContext();
     if (!ctx) return;
-
-    try {
-      const chords = [330, 440, 660];
-      chords.forEach((f, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.02);
-
-        gain.gain.setValueAtTime(0.025, ctx.currentTime + idx * 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18 + idx * 0.02);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(ctx.currentTime + idx * 0.02);
-        osc.stop(ctx.currentTime + 0.2 + idx * 0.02);
-      });
-    } catch {
-      // Graceful silence
-    }
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.02, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.034);
   }
 
-  // Elastic tensile pull feedback (changes frequency as user drags downward)
-  public playTensileSqueak(ratio: number = 0.5): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const baseFreq = 180 + Math.min(Math.max(ratio, 0), 1) * 320;
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq + 60, ctx.currentTime + 0.03);
-
-      gain.gain.setValueAtTime(0.02, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.035);
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // Handover release chord (triumphant systems-engage sound when gateway opens)
-  public playHandoverReleaseChord(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    try {
-      const frequencies = [220, 277.18, 329.63, 440, 554.37, 659.25];
-      frequencies.forEach((f, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.03);
-
-        const volume = 0.035 / (1 + idx * 0.2);
-        gain.gain.setValueAtTime(volume, ctx.currentTime + idx * 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45 + idx * 0.03);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(ctx.currentTime + idx * 0.03);
-        osc.stop(ctx.currentTime + 0.5 + idx * 0.03);
-      });
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // Console telemetry tick
-  public playConsoleTick(): void {
-    if (this.isMuted) return;
-    const ctx = this.initContext(false);
-    if (!ctx || ctx.state !== 'running') return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(1200, ctx.currentTime);
-
-      gain.gain.setValueAtTime(0.008, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.012);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.012);
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // Resume dock swoosh
   public playDockSwoosh(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
+    const ctx = this.ensureContext();
     if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(280, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+    gain.gain.setValueAtTime(0.03, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  }
 
-    try {
+  public playModalChord(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [330, 440].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(160, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.08);
-
-      gain.gain.setValueAtTime(0.03, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
-
+      osc.frequency.setValueAtTime(freq, now + idx * 0.02);
+      gain.gain.setValueAtTime(0.025, now + idx * 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.02 + 0.14);
       osc.connect(gain);
       gain.connect(ctx.destination);
+      osc.start(now + idx * 0.02);
+      osc.stop(now + idx * 0.02 + 0.16);
+    });
+  }
 
-      osc.start();
-      osc.stop(ctx.currentTime + 0.09);
-    } catch {
-      // Graceful silence
+  public close(): void {
+    this.detachUnlockListeners();
+    if (this.ctx) {
+      this.ctx.close().catch(() => {
+        // Ignore close failure.
+      });
+      this.ctx = null;
+      this.isInitialized = false;
     }
-  }
-
-  // Playful tactile poke pop when clicking/tapping the character bust
-  public playPokePop(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(420, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.018);
-      osc.frequency.exponentialRampToValueAtTime(260, ctx.currentTime + 0.05);
-
-      gain.gain.setValueAtTime(0.04, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.05);
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // Elastic boing / harmonic snapback when tether rebounds
-  public playElasticBoing(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(320, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.12);
-
-      gain.gain.setValueAtTime(0.03, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.14);
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // Micro chirp for doodle interactions
-  public playDoodleWiggle(): void {
-    if (this.isMuted) return;
-    const ctx = this.initContext(false);
-    if (!ctx || ctx.state !== 'running') return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(840, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1120, ctx.currentTime + 0.02);
-
-      gain.gain.setValueAtTime(0.015, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.02);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.02);
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  // 10. Procedural Dual-Oscillator Warp Pitch Acceleration Sweep
-  public startWarpCharge(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    this.stopWarpCharge();
-
-    try {
-      this.warpOsc1 = ctx.createOscillator();
-      this.warpOsc2 = ctx.createOscillator();
-      this.warpGain = ctx.createGain();
-
-      this.warpOsc1.type = 'sawtooth';
-      this.warpOsc1.frequency.setValueAtTime(65, ctx.currentTime);
-      this.warpOsc1.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 1.8);
-
-      this.warpOsc2.type = 'sine';
-      this.warpOsc2.frequency.setValueAtTime(130, ctx.currentTime);
-      this.warpOsc2.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 1.8);
-
-      this.warpGain.gain.setValueAtTime(0.015, ctx.currentTime);
-      this.warpGain.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 1.8);
-
-      this.warpOsc1.connect(this.warpGain);
-      this.warpOsc2.connect(this.warpGain);
-      this.warpGain.connect(ctx.destination);
-
-      this.warpOsc1.start();
-      this.warpOsc2.start();
-    } catch {
-      // Graceful silence
-    }
-  }
-
-  public stopWarpCharge(): void {
-    if (this.warpGain && this.ctx) {
-      try {
-        this.warpGain.gain.linearRampToValueAtTime(0, this.ctx.currentTime + 0.1);
-        const osc1 = this.warpOsc1;
-        const osc2 = this.warpOsc2;
-        this.warpOsc1 = null;
-        this.warpOsc2 = null;
-        setTimeout(() => {
-          try {
-            if (osc1) { osc1.stop(); osc1.disconnect(); }
-            if (osc2) { osc2.stop(); osc2.disconnect(); }
-          } catch {}
-        }, 120);
-      } catch {}
-    }
-  }
-
-  public updateWarpThrottle(progress: number): void {
-    if (this.isMuted || !this.ctx || !this.warpOsc1 || !this.warpGain) return;
-    try {
-      const normalized = Math.min(1, Math.max(0, progress / 100));
-      const f1 = 65 + normalized * 380;
-      const f2 = 130 + normalized * 760;
-      this.warpOsc1.frequency.setValueAtTime(f1, this.ctx.currentTime);
-      if (this.warpOsc2) {
-        this.warpOsc2.frequency.setValueAtTime(f2, this.ctx.currentTime);
-      }
-      this.warpGain.gain.setValueAtTime(0.02 + normalized * 0.18, this.ctx.currentTime);
-    } catch {}
-  }
-
-  public playThrottleNotch(): void {
-    if (this.isMuted) return;
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(920, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.035);
-      gain.gain.setValueAtTime(0.04, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.035);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.035);
-    } catch {}
-  }
-
-  public playWarpBoom(): void {
-    if (this.isMuted) return;
-    this.registerUserGesture();
-    const ctx = this.initContext(true);
-    if (!ctx) return;
-
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(130, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(32, ctx.currentTime + 0.75);
-
-      gain.gain.setValueAtTime(0.35, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.75);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start();
-      osc.stop(ctx.currentTime + 0.75);
-    } catch {}
   }
 }
 

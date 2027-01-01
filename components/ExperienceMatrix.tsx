@@ -8,22 +8,42 @@ interface ExperienceMatrixProps {
   experience: ExperienceEntry[];
 }
 
-export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) {
-  const [filter, setFilter] = useState<'all' | 'ai-systems' | 'education'>('all');
+const FILTER_TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'ai-systems', label: 'Engineering' },
+  { id: 'education', label: 'Education' },
+] as const;
 
-  const filtered = experience.filter((entry) => {
-    if (filter === 'all') return true;
-    return entry.track === filter;
-  });
+type TrackFilter = (typeof FILTER_TABS)[number]['id'];
+
+export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) {
+  const [filter, setFilter] = useState<TrackFilter>('all');
+
+  const filtered = experience.filter((entry) =>
+    filter === 'all' ? true : entry.track === filter
+  );
+
+  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === 'ArrowRight'
+        ? (idx + 1) % FILTER_TABS.length
+        : (idx - 1 + FILTER_TABS.length) % FILTER_TABS.length;
+    const nextTab = FILTER_TABS[nextIdx];
+    if (nextTab) {
+      setFilter(nextTab.id);
+      document.getElementById(`exp-tab-${nextTab.id}`)?.focus();
+    }
+  };
 
   return (
     <section
       id="experience"
-      className="py-20 sm:py-28 border-b border-rule-strong bg-paper-2 scroll-mt-24 sm:scroll-mt-28"
+      className="py-16 sm:py-24 border-b border-rule-strong bg-paper-2 scroll-mt-20"
       aria-label="Experience and Academic Track Record"
     >
       <div className="arch-shell flex flex-col gap-8">
-        {/* Section Header + Filter */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-rule-strong">
           <div>
             <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-ink">
@@ -35,28 +55,24 @@ export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) 
           </div>
 
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter experience records">
-            {(
-              [
-                { id: 'all', label: 'All' },
-                { id: 'ai-systems', label: 'Engineering' },
-                { id: 'education', label: 'Education' },
-              ] as const
-            ).map((tab) => {
+            {FILTER_TABS.map((tab, idx) => {
               const active = filter === tab.id;
               return (
                 <button
                   key={tab.id}
+                  id={`exp-tab-${tab.id}`}
                   type="button"
                   role="tab"
+                  tabIndex={active ? 0 : -1}
                   aria-selected={active}
+                  aria-controls="exp-tabpanel"
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
                   onClick={(e) => {
                     e.currentTarget.focus({ preventScroll: true });
                     soundEngine.playMechanicalClick();
                     setFilter(tab.id);
                   }}
-                  className={`arch-btn arch-btn-compact ${
-                    active ? '' : 'arch-btn-secondary'
-                  }`}
+                  className={`arch-btn arch-btn-compact ${active ? '' : 'arch-btn-secondary'}`}
                 >
                   {tab.label}
                 </button>
@@ -65,12 +81,16 @@ export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) 
           </div>
         </div>
 
-        {/* Ruled Ledger Rows (Responsive across 320px to 1440px without table overflow) */}
-        <div className="border border-rule-strong divide-y divide-rule bg-paper">
-          {filtered.map((item, idx) => (
+        <div
+          id="exp-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`exp-tab-${filter}`}
+          className="divide-y divide-rule border-t border-b border-rule-strong"
+        >
+          {filtered.map((item) => (
             <article
-              key={`${item.role}-${idx}`}
-              className="grid grid-cols-1 lg:grid-cols-12 p-6 sm:p-8 gap-6 hover:bg-paper-2 transition-colors duration-150"
+              key={`${item.role}-${item.period}`}
+              className="grid grid-cols-1 lg:grid-cols-12 py-7 sm:py-8 gap-6"
             >
               <div className="lg:col-span-3 flex flex-col gap-1">
                 <span className="font-mono text-xs font-bold text-accent tabular">
@@ -86,13 +106,10 @@ export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) 
               </div>
 
               <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                <ul className="space-y-2">
-                  {item.highlights.map((hl, i) => (
-                    <li key={i} className="text-xs sm:text-sm text-ink flex gap-2.5 leading-relaxed">
-                      <span className="font-sans font-bold text-accent shrink-0" aria-hidden="true">
-                        +
-                      </span>
-                      <span>{hl}</span>
+                <ul className="space-y-2 list-disc pl-4 marker:text-accent">
+                  {item.highlights.map((hl) => (
+                    <li key={hl} className="text-xs sm:text-sm text-ink leading-relaxed">
+                      {hl}
                     </li>
                   ))}
                 </ul>
@@ -101,7 +118,7 @@ export default function ExperienceMatrix({ experience }: ExperienceMatrixProps) 
                   {item.techTags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-sans text-[11px] font-medium px-2 py-0.5 border border-rule bg-paper-2 text-ink-2 whitespace-nowrap"
+                      className="font-sans text-xs font-medium px-2 py-0.5 bg-paper text-ink-2 whitespace-nowrap"
                     >
                       {tag}
                     </span>

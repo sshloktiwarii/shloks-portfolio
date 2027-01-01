@@ -1,0 +1,54 @@
+Shlok Sachindra Tiwari
+Core Systems Developer & Applied AI Engineer
+Mumbai, India | +91 9321616646 | shlok.tiwari.dev@gmail.com
+Site: https://shloktiwari.dev
+GitHub: https://github.com/sshloktiwarii
+LinkedIn: https://www.linkedin.com/in/shlok-tiwari-36368a3a1/
+
+EDUCATION
+SVKM's NMIMS Mukesh Patel School of Technology Management & Engineering (Mumbai, India)
+Bachelor of Technology (B.Tech) in Computer Engineering (1st Year) | 2026 - 2030 (Expected)
+Focus: Computer Systems Architecture, Operating Systems, Data Structures & Algorithms, Computer Networks
+
+TECHNICAL SKILLS
+Languages: Go, Rust, Python, Swift, TypeScript, JavaScript, C, C++, SQL, HTML5/CSS3
+Systems & Web: Tokio (Async Rust), SQLite (WAL), FastAPI, React, Next.js, Metal, ScreenCaptureKit, Three.js / WebGL2, IndexedDB
+AI & Tooling: Ollama, NVIDIA NIM, Git, GitHub Actions (CI/CD), GoReleaser, Homebrew, Docker, Pytest, XCTest
+
+ENGINEERING PROJECTS
+1. VouchProxy (v1.1.0) | Go, HTTP/TLS Proxy, GitHub Actions CI, GoReleaser
+   https://github.com/sshloktiwarii/vouchproxy
+   Runs AI coding agents with fake API tokens and swaps real keys in memory only for allowlisted API hosts.
+   0.039 ms proxy overhead (<15 ms startup), 64 KB bounded streaming buffers, 500+ parallel requests under Go race detector, ~8.6 MB static binaries across 3 OSes.
+
+2. SemCache | Rust, Tokio, Axum, BLAKE3, SQLite WAL
+   https://github.com/sshloktiwarii/SemCache
+   OpenAI-compatible Rust proxy sorting JSON keys and hashing prompts with BLAKE3 for <1.5 ms local SQLite hits (vs. 1-5 ms Redis round-trips) with single-flight coalescing.
+   Automatic HTTP 429 backoff and fail-open SQLite storage; 39 passing Cargo tests (33 unit, 5 soak, 1 live load-backoff).
+
+3. AgentVault V4 | Rust, CAS Storage, Zstandard, PTY / IPC
+   https://github.com/sshloktiwarii/AgentVault
+   Local checkpoint recorder for coding agents (Claude Code, Cursor, Aider) capturing atomic workspace snapshots in <1.0 ms with deduplicated CAS chunks and streaming Zstd compression.
+
+4. Sentinel-AI (v1.0.1) | Python, Darwin host_statistics64 ctypes, FastAPI, Next.js, Homebrew
+   https://github.com/sshloktiwarii/Sentinel
+   macOS memory watchdog sampling wired memory/swap in ~10 us at <0.02% idle CPU (vs. 9.8-14.5 ms shell commands).
+   Runaway process pausing via SIGSTOP/SIGCONT, 60s token-rate ring buffer, Homebrew tap v1.0.1; 190 passing pytest tests (5.62 s).
+
+5. VerciLumn | Swift 5.10, Metal, ScreenCaptureKit, AppleScript
+   https://github.com/sshloktiwarii/VerciLumn
+   Native macOS desktop and lock-screen overlay capturing live system audio via ScreenCaptureKit to drive Metal shaders and word-synced LRCLIB lyrics for Spotify/Apple Music; 23 passing XCTest tests (0.95 s).
+
+6. 3D Optical Waveguide & Physics Simulator | TypeScript, Three.js, WebGL2, Python
+   Interactive fiber ray-tracing simulator modeling Snell's law (n1=1.48, n2=1.45, critical angle 78.4 deg), total internal reflection, and bending loss at 120 FPS; 1,000-ray automated physics test suite.
+
+7. Horizon | Python/Node.js, Obsidian Markdown, Ollama, NVIDIA NIM, React
+   Local-first goal-tracking and daily check-in daemon backed by a two-way Obsidian Markdown vault mirror, Ollama and NVIDIA NIM summary generation, and a React web UI.
+
+8. Offline-First Assessment PWA (SIH 2026) | TypeScript, Service Workers, IndexedDB
+   Smart India Hackathon 2026 (Problem 26003, Participated): offline-first Progressive Web App using IndexedDB queueing and Service Workers for zero-network operation and regional localization.
+
+HONORS
+- Cathcon Technical Hackathon (2025): 1st Place Overall (48-hour sprint)
+- Smart India Hackathon (2026): Participated (Problem 26003)
+- GDG KalaKriti Designathon (2026): Competed on interface ergonomics, fluid typography, and accessible design systems

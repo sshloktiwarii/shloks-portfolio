@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#07080a" stroke="#52ff94" stroke-width="2"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#52ff94" font-family="ui-monospace, monospace" font-size="13" font-weight="900" letter-spacing="-0.5">ST</text>
+  <rect width="32" height="32" rx="4" fill="#1c232b" stroke="#b82924" stroke-width="2"/>
+  <path d="M7 21h6l3-10 3 10h6" fill="none" stroke="#f1f4f6" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="16" cy="11" r="2.2" fill="#b82924"/>
 </svg>
